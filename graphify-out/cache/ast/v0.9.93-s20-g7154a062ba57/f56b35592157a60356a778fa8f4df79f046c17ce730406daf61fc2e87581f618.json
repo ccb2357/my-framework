@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_scripts_bootstrap_php_permissions_php", "label": "permissions.php", "file_type": "code", "source_file": "scripts/bootstrap/php/permissions.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/scripts/bootstrap/php/permissions.php", "table": {"items": "RecursiveIteratorIterator"}}}

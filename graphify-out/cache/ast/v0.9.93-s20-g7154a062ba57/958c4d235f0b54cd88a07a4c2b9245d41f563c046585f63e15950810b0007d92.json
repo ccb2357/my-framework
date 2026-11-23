@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_scripts_bootstrap_php_databases_php", "label": "databases.php", "file_type": "code", "source_file": "scripts/bootstrap/php/databases.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/scripts/bootstrap/php/databases.php", "table": {"pdo": "PDO"}}}

@@ -4,7 +4,29 @@
 
 Construir uma fundação reutilizável; o checkout de referência é my-framework. Ler [RULES.md](RULES.md), [MEMORY.md](MEMORY.md) e os documentos pertinentes em [docs/sdd/](docs/sdd/), antes de alterar código. O [README.md](README.md) contém o contrato da fundação.
 
+### Ordem de leitura
+
+Antes de alterar código, siga esta sequência:
+
+1. Leia este `AGENTS.md`.
+2. Leia [RULES.md](RULES.md).
+3. Leia [00 — Visão](docs/sdd/00-visao.md) para entender o escopo da base.
+4. Consulte os documentos SDD relacionados à tarefa.
+5. Consulte o grafo e os arquivos de código relevantes para localizar dependências e avaliar o impacto da alteração.
+
+Consulte [MEMORY.md](MEMORY.md) para o estado atual do trabalho e o [README.md](README.md) para o contrato geral. Em tarefas de instalação ou operação, consulte também o [manual](instalacao-my-framework.md).
+
 **REGRA OBRIGATÓRIA — NÃO ADIVINHAR O FUNCIONAMENTO DA STACK. Ao menor sinal de dúvida sobre qualquer ferramenta, SEMPRE consultar sua documentação oficial antes de escrever código ou responder.**
+
+**Graphify:** consulte `graphify-out/graph.json` para localizar dependências e avaliar o impacto de alterações. O JSON pode ser lido diretamente, sem instalar o Graphify no ambiente da IA. `graphify-out/GRAPH_REPORT.md` é um resumo e não contém todas as relações do grafo. Confirme as relações relevantes nos arquivos atuais antes de editar. O código e as especificações SDD continuam sendo as fontes de referência; o grafo não substitui sua leitura.
+
+### Papel das fontes e divergências
+
+- **Código:** mostra o comportamento implementado; sua existência não comprova que esteja correto ou validado.
+- **SDD:** define o contrato e o comportamento esperado.
+- **Grafo:** auxilia a navegação e a análise de dependências; não substitui o código nem define requisitos.
+
+Se houver divergência entre código e SDD, identifique os arquivos envolvidos e a diferença encontrada. Avalie o escopo da demanda e os testes pertinentes antes de decidir o que corrigir; não presuma automaticamente que o código ou a especificação deve prevalecer, nem altere um deles apenas para fazer ambos coincidirem.
 
 ## Stack e linguagem
 
@@ -53,13 +75,15 @@ Construir uma fundação reutilizável; o checkout de referência é my-framewor
 - Usar controles oficiais e criar componentes próprios somente por necessidade real.
 - Hello nativa está autorizada; novas telas de negócio e mudanças visuais globais exigem aprovação.
 
-- Consistência: usar classes app-content/app-heading/app-note/app-actions e tokens existentes antes de criar CSS local.
+- Na PWA, usar classes app-content/app-heading/app-note/app-actions e tokens existentes antes de criar CSS local.
 - Conferir label/input, nomes acessíveis, foco visível, disabled/loading, mensagens e teclado (inclusive FAB).
 - Não substituir controles oficiais por wrappers.
 - Aceite visual e de teclado depende de navegador real; registrar separadamente simulações.
 
+- Admin e website seguem suas respectivas seções do design system, com componentes shadcn-vue, fontes, estilos e tokens próprios. Não aplicar regras Framework7, classes app-* ou CSS da PWA nessas interfaces.
+
 - Regra visual aprovada: inputs, selects e textareas sem outline retangular de foco.
-- Usar a regra global de app.css e o estado próprio do Framework7; não reintroduzir anéis/contornos nesses campos em CSS local ou compartilhado.
+- Na PWA, usar a regra global de pwa/src/css/app.css e o estado próprio do Framework7; não reintroduzir anéis/contornos nesses campos em CSS local ou compartilhado.
 
 ## PWA
 
@@ -113,6 +137,7 @@ Construir uma fundação reutilizável; o checkout de referência é my-framewor
 
 ## Validação e evidências
 
-- Validação: instalação do zero pelo guia e testes correspondentes.
+- Validar cada alteração com testes e verificações proporcionais ao risco e às áreas afetadas.
+- Validar instalação do zero pelo guia quando o processo de instalação for alterado ou quando houver solicitação explícita; não reinstalar a base a cada mudança.
 - Não confundir mocks/DOM com navegador, Engine, aparelho ou produção.
 - Registrar separadamente código entregue e instalação real.

@@ -150,7 +150,7 @@ Um único worker em `pwa/src/sw.js` atende precache, offline e atualização con
 | `website/app/`, `scripts/` | Páginas/layout Nuxt, componentes shadcn próprios e build SSR em releases preservadas |
 | `shared/forms/` | Mensagens pt-BR, máscaras, regras e integração comum, sem CSS/framework visual |
 | `backend/` | Laravel, APIs, sessão, modelos, migrations e serviços |
-| `backend/routes/` | `pwa.php`: PWA · `admin.php`: administrativo · `website.php`: site institucional/e-commerce |
+| `backend/routes/` | `pwa.php`: autenticação de clientes compartilhada pela PWA e pelo website · `admin.php`: autenticação administrativa independente · `website.php`: endpoints públicos do website, atualmente conteúdo demonstrativo |
 | `docs/sdd/`, `docs/telas/` | Contratos técnicos e referências visuais aprovadas |
 | `AGENTS.md`, `RULES.md`, `MEMORY.md` | Orientação, regras obrigatórias e registros específicos do projeto |
 

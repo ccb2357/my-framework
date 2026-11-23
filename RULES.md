@@ -8,7 +8,7 @@
 - Cumprir a stack e versões aprovadas no README; verificar exports, engines e peerDependencies.
 - Apresentar incompatibilidades antes de substituir tecnologias ou acrescentar bibliotecas.
 
-- Usar JavaScript, SFC/Composition API/script setup, roteador Framework7 Vue e branch master.
+- Usar JavaScript, SFC/Composition API/script setup e branch master; na PWA, usar o roteador Framework7 Vue.
 - Não adicionar React ou TypeScript.
 - O roteador Framework7 pertence somente à PWA.
 
@@ -52,17 +52,19 @@
 ## Design system e acessibilidade
 
 - Toda tela e todo componente seguem [o design system](docs/sdd/02-design-system.md).
-- Framework7 Vue fornece controles, navegação e grid responsivo; tokens e CSS compartilhado definem os layouts.
-- Usar Nunito local e ícones oficiais/Lucide.
+- Na PWA, Framework7 Vue fornece controles, navegação e grid responsivo; tokens e CSS comuns às telas da própria PWA definem os layouts.
+- Na PWA, usar Nunito local e Framework7 Icons/Lucide. Admin e website usam suas fontes e ícones próprios conforme o design system.
 - Novas telas e alterações globais seguem aprovação visual; Hello nativa já está autorizada.
 
-- Ações usam f7-button type=button (submit só quando necessário); links de navegação preservam o roteador.
+- Na PWA, ações usam f7-button type=button (submit só quando necessário); links de navegação preservam o roteador Framework7.
 - Associar rótulos/erros aos inputs e manter foco visível, semântica disabled/loading e teclado.
-- Layouts reutilizam app-content e classes/tokens compartilhados.
+- Na PWA, layouts reutilizam app-content e classes/tokens comuns às telas da própria PWA.
 - Novos valores e exceções exigem uso real, documentação no design system e aprovação quando mudarem o visual global.
 
+- Admin e website seguem suas respectivas seções do design system, com componentes shadcn-vue, fontes, estilos e tokens próprios. Não aplicar regras Framework7, classes app-* ou CSS da PWA nessas interfaces.
+
 - Regra visual aprovada: inputs, selects e textareas sem outline retangular de foco.
-- Usar a regra global de app.css e o estado próprio do Framework7; não reintroduzir anéis/contornos nesses campos em CSS local ou compartilhado.
+- Na PWA, usar a regra global de pwa/src/css/app.css e o estado próprio do Framework7; não reintroduzir anéis/contornos nesses campos em CSS local ou compartilhado.
 
 ## PWA e publicação
 
@@ -125,5 +127,6 @@
 - Não anunciar instalação, build, aparelho, HTTPS ou aceite sem evidência.
 - Referências declaradas não comprovam mounts nem contêineres ativos.
 
-- Validação final por instalação do zero e evidências reais.
+- Validar alterações com testes e verificações proporcionais ao risco e às áreas afetadas, registrando evidências reais.
+- Exigir instalação do zero pelo guia quando o processo de instalação for alterado ou quando houver solicitação explícita; alterações que não afetem esse processo não exigem reinstalação.
 - Não exigir clones A/B nem aprovar referências visuais automaticamente.
