@@ -105,11 +105,11 @@ Mesmos hosts, origens, CSRF e cache privado da respectiva autenticação.
 | Solicitar link | 5/min/IP **e** 5/min/e-mail. |
 | Redefinir | 10/min/IP **e** 10/min/e-mail. |
 
-As quotas são separadas entre cliente e admin. PWA/website compartilham a área de cliente. Exceder quota HTTP retorna `429`; isso é diferente do **intervalo de 60 segundos do broker**, que mantém a resposta genérica `200` da solicitação. E-mail desconhecido, recuperação desabilitada e falha SMTP também não são revelados nessa resposta; `200` não comprova envio ou entrega.
+As quotas são separadas entre cliente e admin. PWA/website compartilham a área de cliente. Exceder quota HTTP retorna `429`; isso é diferente do **intervalo de 60 segundos do broker**, que mantém a resposta genérica `200` da solicitação. E-mail desconhecido, recuperação desabilitada e falha de envio (SMTP/Brevo) também não são revelados nessa resposta; `200` não comprova envio ou entrega.
 
 O token aceito pela redefinição é string com 64 caracteres hexadecimais minúsculos. O banco guarda somente hash; link expira em 60 minutos, é de uso único e seu consumo usa transação/lock. Senha e confirmação seguem as regras de cadastro. Sucesso não autentica: atualiza senha, remember_token e auth_version, encerrando as sessões antigas somente da conta/área afetada. E-mails iguais entre cliente/admin não tornam os tokens intercambiáveis.
 
-Os links usam a origem configurada de quem solicitou: APP_URL, WEBSITE_URL ou ADMIN_URL. O navegador recebe o token pelo fragmento do link e o envia no corpo da redefinição; não colocá-lo em query, armazenamento ou telemetria. Transporte SMTP vazio/desabilitado não envia; não usar fallback para log. Falha SMTP registra somente o código privado `password-recovery-mail-unavailable` e a área, sem credenciais/link/token. Detalhes internos em [03-arquitetura.md](03-arquitetura.md#recuperação-e-e-mail).
+Os links usam a origem configurada de quem solicitou: APP_URL, WEBSITE_URL ou ADMIN_URL. O navegador recebe o token pelo fragmento do link e o envia no corpo da redefinição; não colocá-lo em query, armazenamento ou telemetria. Recuperação usa somente o mailer selecionado `smtp` ou `brevo`, quando habilitada. SMTP sem host, recuperação desabilitada e mailers não permitidos não consultam contas nem enviam; não usar fallback para log. Falha de envio registra somente o código privado `password-recovery-mail-unavailable` e a área, sem credenciais/link/token. Detalhes internos em [03-arquitetura.md](03-arquitetura.md#recuperação-e-e-mail).
 
 ## Website — bridges Nuxt e conteúdo público
 

@@ -298,7 +298,7 @@ Confira:
 1. No website, clique **Criar conta**; o cadastro abre **Minha conta**, sem confirmação de e-mail.
 2. Abra a PWA pelo domínio Nginx e acesse **Minha conta**: deve usar a mesma sessão. Teste o login no sentido inverso.
 3. Saia em uma interface e volte à outra: ao navegar/recarregar ou recuperar foco, deve pedir login. O admin continua conectado.
-4. **Esqueci minha senha** no website envia o link para o próprio website, usando o SMTP já configurado. Nova solicitação após 60 segundos; redefinir não autentica automaticamente.
+4. **Esqueci minha senha** no website envia o link para o próprio website, usando o provedor de e-mail configurado. Nova solicitação após 60 segundos; redefinir não autentica automaticamente.
 
 **Atualização desta base:** reconstrua a imagem da etapa 4, repita o bootstrap da etapa 5 e aceite **Atualizar aplicativo** na PWA. Clientes precisam entrar novamente; contas/senhas são preservadas. Admin mantém sessão própria. Teste a integração pelos domínios; `localhost:porta` é outro contexto de cookies.
 
@@ -310,7 +310,7 @@ Na pasta infra, execute (adapte my-framework ao nome da sua pasta):
 docker compose exec -it -w /var/www/my-framework/backend php-fpm php artisan admin:create admin@example.com --name="Administrador"
 ```
 
-Informe e confirme a senha no terminal (mínimo 8 caracteres); ela não aparece enquanto digita. O e-mail será o login da conta, independente dos clientes. O comando cria somente um administrador e recusa outra criação sem alterar a conta existente. Não há cadastro público. A recuperação por e-mail exige o SMTP da seção abaixo.
+Informe e confirme a senha no terminal (mínimo 8 caracteres); ela não aparece enquanto digita. O e-mail será o login da conta, independente dos clientes. O comando cria somente um administrador e recusa outra criação sem alterar a conta existente. Não há cadastro público. Configure o envio de e-mail conforme a seção abaixo.
 
 1. Abra o domínio administrativo e entre. Confira nome/e-mail, recarregue e teste **Sair**; a Dashboard deve voltar ao login.
 2. Confira campos vazios, senha incorreta e limite de tentativas.
@@ -321,17 +321,29 @@ Se alterar o frontend administrativo, gere o build com `vite.cmd build` na pasta
 
 ### Recuperação de senha por e-mail
 
-No `.env.foundation`, configure o remetente. Exemplo Gmail:
+No `.env.foundation`, **mantenha apenas um dos blocos abaixo**. O outro pode ser excluído. No exemplo, Brevo está comentado; para usá-lo, remova o bloco SMTP e descomente o bloco Brevo.
 
 ```env
+# Provedor de envio de e-mails Gmail ou outros
+MAIL_PROVIDER=smtp
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_SCHEME=smtp
-SMTP_USER=seu-email@gmail.com
-SMTP_PASS="senha_de_app_do_google"
-SMTP_FROM_ADDRESS=seu-email@gmail.com
-SMTP_FROM_NAME="Nome do aplicativo"
+SMTP_USER=meu-email@gmail.com
+SMTP_PASS="senha_de_app_aqui"
+SMTP_FROM_ADDRESS=meu-email@gmail.com
+SMTP_FROM_NAME="My Framework"
 ```
+
+```env
+# Provedor de envio de e-mails Brevo
+MAIL_PROVIDER=brevo
+MAIL_FROM_ADDRESS=meu-email@gmail.com
+MAIL_FROM_NAME="My Framework"
+BREVO_API_KEY="api_key_aqui"
+```
+
+Brevo exige remetente autorizado. Preencha os dados e repita o bootstrap. Teste em **Esqueci minha senha** com uma conta existente.
 
 Aguarde **60 segundos** antes de solicitar outro e-mail de recuperação para a mesma conta.
 

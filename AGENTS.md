@@ -107,8 +107,8 @@ Se houver divergência entre código e SDD, identifique os arquivos envolvidos e
 - O mesmo Laravel/MySQL atende ambos por blocos Nginx separados.
 - PWA tem cadastro/login/logout de clientes; admin usa Administrator/guard admin, conta única criada por admin:create e Dashboard protegida, com sessão/CSRF próprios.
 - Um administrador por comando, sem cadastro público, e clientes com cadastro público sem confirmação de e-mail.
-- Recuperação por SMTP central, brokers/tabelas separados, token de uso único/60 minutos, sem login automático.
-- Nunca registrar link, token ou credenciais SMTP; após reset invalidar sessões apenas da conta/área afetada.
+- Recuperação por SMTP ou Brevo API central, brokers/tabelas separados, token de uso único/60 minutos, sem login automático.
+- Nunca registrar link, token, credenciais SMTP ou chave Brevo; após reset invalidar sessões apenas da conta/área afetada.
 
 ## Website e conteúdo público
 

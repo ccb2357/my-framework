@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\TestCase;
 
@@ -23,6 +24,11 @@ class PasswordRecoveryMySqlTest extends TestCase
         parent::setUp();
         config(['app.url' => 'http://localhost', 'foundation.admin_url' => 'http://admin.localhost', 'foundation.admin_origins' => ['admin.localhost'], 'foundation.recovery_enabled' => true, 'mail.default' => 'smtp']);
         Notification::fake();
+    }
+
+    public static function mailProviders(): array
+    {
+        return [['smtp'], ['brevo']];
     }
 
     private function endpoint($area, $action): string
@@ -58,8 +64,10 @@ class PasswordRecoveryMySqlTest extends TestCase
         return ['email' => $user->email, 'token' => $token, 'password' => 'Changed123!', 'password_confirmation' => 'Changed123!'];
     }
 
-    public function test_brokers_store_hashes_and_cannot_reset_other_account_type_even_with_same_email(): void
+    #[DataProvider('mailProviders')]
+    public function test_brokers_store_hashes_and_cannot_reset_other_account_type_even_with_same_email(string $provider): void
     {
+        config(['mail.default' => $provider]);
         [$u,$a] = $this->accounts();
         $client = $this->token($u, 'client');
         $admin = $this->token($a, 'admin');
@@ -73,8 +81,10 @@ class PasswordRecoveryMySqlTest extends TestCase
         $this->assertTrue(Hash::check('Changed123!', $a->fresh()->password));
     }
 
-    public function test_tokens_expire_and_success_consumes_token_without_authenticating(): void
+    #[DataProvider('mailProviders')]
+    public function test_tokens_expire_and_success_consumes_token_without_authenticating(string $provider): void
     {
+        config(['mail.default' => $provider]);
         [$u] = $this->accounts();
         $token = $this->token($u, 'client');
         DB::table('client_password_reset_tokens')->update(['created_at' => now()->subMinutes(61)]);
@@ -88,8 +98,10 @@ class PasswordRecoveryMySqlTest extends TestCase
         $this->assertGuest('admin');
     }
 
-    public function test_resend_is_throttled_then_replaces_old_link_and_unknown_accounts_are_generic(): void
+    #[DataProvider('mailProviders')]
+    public function test_resend_is_throttled_then_replaces_old_link_and_unknown_accounts_are_generic(string $provider): void
     {
+        config(['mail.default' => $provider]);
         [$u] = $this->accounts();
         $first = $this->token($u, 'client');
         $response = $this->postJson($this->endpoint('client', 'forgot-password'), ['email' => $u->email])->assertOk();
@@ -107,8 +119,10 @@ class PasswordRecoveryMySqlTest extends TestCase
         return collect($response->headers->getCookies())->mapWithKeys(fn ($cookie) => [$cookie->getName() => $cookie->getValue()])->all();
     }
 
-    public function test_password_version_changes_only_target_area_and_old_credentials_no_longer_login(): void
+    #[DataProvider('mailProviders')]
+    public function test_password_version_changes_only_target_area_and_old_credentials_no_longer_login(string $provider): void
     {
+        config(['mail.default' => $provider]);
         config(['session.driver' => 'file']);
         $this->withCredentials();
         [$u, $a] = $this->accounts();

@@ -87,7 +87,9 @@ As regras do frontend não substituem validação/autorização Laravel. Login/l
 
 O link expira em 60 minutos, é de uso único e novo pedido para a mesma conta respeita 60 segundos. Reset não cria sessão; altera senha/hash, remember_token e `auth_version` somente da conta alvo. As APIs rejeitam suas sessões antigas; a outra área permanece independente. Solicitação usa mensagem genérica, que não comprova envio ou entrega.
 
-SMTP envia de forma síncrona, com timeout e TLS obrigatório. Testing deriva transporte array, recuperação desabilitada e senha SMTP vazia; testes explícitos usam notificações simuladas. Expiração dos tokens é conferida pelo broker, sem worker adicional.
+A seleção central `MAIL_PROVIDER` configura SMTP ou Brevo API no Laravel; instalação sem esse campo mantém SMTP. `MailServiceProvider` registra `BrevoTransport` de forma preguiçosa, com bridge oficial Symfony. A API usa destino fixo `https://api.brevo.com/v3/smtp/email`, TLS validado, timeout/inatividade e duração máxima de 20 segundos, sem redirects, retries ou fallback para outro provedor. Falhas viram `mail-transport-unavailable`, sem corpo/debug do provedor ou exceção encadeada. Não registrar mensagens, respostas, chave ou objetos de transporte.
+
+A recuperação HTTP permite somente os mailers `smtp` e `brevo`, com `foundation.recovery_enabled` ativo. O broker/notificação usa o mailer padrão selecionado pelo bootstrap; transporte `array`, `log`, `failover` ou recuperação desabilitada não consulta contas nem envia links. Os brokers, tokens, prazos e destinos continuam iguais ao trocar o provedor. O próprio fluxo de recuperação valida o envio; não há formulário/endpoint administrativo de teste. SMTP continua síncrono, com timeout e TLS obrigatório. Testing deriva transporte array, recuperação desabilitada e credenciais de envio vazias; testes explícitos usam notificações/HTTP simulados. Expiração dos tokens é conferida pelo broker, sem worker adicional.
 
 ## Integração HTTP e configuração SSR
 

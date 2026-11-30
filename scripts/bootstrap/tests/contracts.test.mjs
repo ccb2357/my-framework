@@ -342,3 +342,44 @@ test('My Framework uses PWA-prefixed fields and portable generated mounts', () =
   for (const folder of ['pwa', 'admin', 'website', 'shared']) assert.ok(windows.includes('source: ../my-framework/' + folder));
   for (const legacy of ['LOCAL_DOMAIN', 'DEV_PORT', 'PREVIEW_PORT', 'PRODUCTION_URL']) assert.throws(() => config({ [legacy]: 'obsolete' }), /Campo antigo/);
 });
+
+test('mail provider validates only the selected transport and preserves legacy SMTP defaults', () => {
+  for (const changes of [{ MAIL_PROVIDER: '' }, { MAIL_PROVIDER: 'other' }, { MAIL_PROVIDER: 'brevo', BREVO_API_KEY: '' }, { MAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'PRIVATE KEY' }, { MAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'PRIVATE', MAIL_FROM_ADDRESS: '' }]) {
+    assert.throws(() => config(changes), error => !error.message.includes('PRIVATE'));
+  }
+  const legacy = { ...input, SMTP_HOST: 'smtp.example.test', SMTP_USER: 'legacy@example.test', SMTP_PASS: 'PRIVATE-SMTP', SMTP_FROM_ADDRESS: 'legacy@example.test', SMTP_FROM_NAME: 'Legacy' };
+  for (const key of ['MAIL_PROVIDER', 'MAIL_FROM_ADDRESS', 'MAIL_FROM_NAME']) delete legacy[key];
+  const c = validate(legacy, '/var/www/my-framework');
+  assert.equal(c.MAIL_PROVIDER, 'smtp'); assert.equal(c.MAIL_FROM_ADDRESS, 'legacy@example.test'); assert.equal(c.MAIL_FROM_NAME, 'Legacy');
+  assert.equal(config({ SMTP_SCHEME: '', SMTP_PORT: '465' }).SMTP_SCHEME, 'smtps');
+  const brevo = config({ MAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'PRIVATE-BREVO', MAIL_FROM_ADDRESS: 'sender@example.test', SMTP_HOST: 'unused invalid host', SMTP_PASS: '', SMTP_PORT: 'unused', SMTP_SCHEME: 'unused' });
+  assert.equal(brevo.mailEnabled, true);
+  assert.equal(config({ MAIL_PROVIDER: 'smtp', BREVO_API_KEY: '', SMTP_HOST: '' }).mailEnabled, false);
+});
+
+test('provider switching removes inactive credentials, keeps keys and never publishes mail settings', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'mail-providers-'));
+  try {
+    const settings = { SMTP_HOST: 'smtp.example.test', SMTP_USER: 'smtp@example.test', SMTP_PASS: 'PRIVATE-SMTP', BREVO_API_KEY: 'PRIVATE-BREVO', MAIL_FROM_ADDRESS: 'sender@example.test', MAIL_FROM_NAME: 'Sender' };
+    const read = async name => parseCentral(await fs.readFile(root + '/backend/' + name, 'utf8'));
+    let key;
+    for (const provider of ['smtp', 'brevo', 'smtp']) {
+      const c = config({ ...settings, MAIL_PROVIDER: provider }); c.backend = root + '/backend';
+      await synchronizeEnvs(c);
+      const real = await read('.env'), testing = await read('.env.testing');
+      key ??= real.APP_KEY; assert.equal(real.APP_KEY, key);
+      assert.equal(real.MAIL_MAILER, provider); assert.equal(real.MAIL_FROM_ADDRESS, settings.MAIL_FROM_ADDRESS);
+      assert.equal(real.BREVO_API_KEY, provider === 'brevo' ? 'PRIVATE-BREVO' : '');
+      assert.equal(real.MAIL_PASSWORD, provider === 'smtp' ? 'PRIVATE-SMTP' : '');
+      assert.equal(real.MAIL_USERNAME, provider === 'smtp' ? settings.SMTP_USER : '');
+      assert.equal(real.MAIL_HOST, provider === 'smtp' ? settings.SMTP_HOST : '');
+      assert.equal(real.RECOVERY_ENABLED, 'true');
+      assert.equal(testing.MAIL_MAILER, 'array'); assert.equal(testing.RECOVERY_ENABLED, 'false');
+      for (const name of ['BREVO_API_KEY', 'MAIL_PASSWORD', 'MAIL_USERNAME', 'MAIL_HOST']) assert.equal(testing[name], '');
+      for (const data of [publicConfiguration(c), adminPublicConfiguration(c), websitePublicConfiguration(c), websiteServerConfiguration(c)]) assert.doesNotMatch(JSON.stringify(data), /PRIVATE-|BREVO|SMTP|sender@example.test/);
+    }
+    const c = config({ ...settings, MAIL_PROVIDER: 'brevo', APP_ENV: 'production', PWA_PRODUCTION_URL: 'https://app.example.com', WEBSITE_PRODUCTION_URL: 'https://www.example.com' }); c.backend = root + '/production';
+    await synchronizeEnvs(c);
+    await assert.rejects(fs.access(c.backend + '/.env.testing'), { code: 'ENOENT' });
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});

@@ -10,6 +10,7 @@ use App\Notifications\AccountPasswordReset;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class PasswordRecoveryGuardsTest extends TestCase
@@ -66,9 +67,15 @@ class PasswordRecoveryGuardsTest extends TestCase
         $this->assertFalse(Auth::guard('admin')->check());
     }
 
-    public function test_smtp_failure_is_generic_and_both_flows_require_csrf_without_origin(): void
+    public static function mailProviders(): array
     {
-        config(['foundation.recovery_enabled' => true, 'mail.default' => 'smtp']);
+        return [['smtp'], ['brevo']];
+    }
+
+    #[DataProvider('mailProviders')]
+    public function test_mail_failure_is_generic_and_both_flows_require_csrf_without_origin(string $provider): void
+    {
+        config(['foundation.recovery_enabled' => true, 'mail.default' => $provider]);
         Password::shouldReceive('broker')->with('clients')->once()->andThrow(new \RuntimeException('PRIVATE-SMTP'));
         Log::shouldReceive('warning')->once()->with('password-recovery-mail-unavailable', ['area' => 'client']);
         $this->postJson('http://localhost/api/v1/auth/forgot-password', ['email' => 'x@example.test'])->assertOk()->assertDontSee('PRIVATE');

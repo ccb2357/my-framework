@@ -21,7 +21,7 @@ class PasswordRecoveryController
     {
         $area = $this->area($request);
         // Never send reset links to a log transport or silently fall back to one.
-        if (config('mail.default') === 'smtp' && config('foundation.recovery_enabled')) {
+        if (in_array(config('mail.default'), ['smtp', 'brevo'], true) && config('foundation.recovery_enabled')) {
             try {
                 Password::broker($area === 'admin' ? 'administrators' : 'clients')->sendResetLink($request->safe()->only(['email']));
             } catch (\Throwable) {

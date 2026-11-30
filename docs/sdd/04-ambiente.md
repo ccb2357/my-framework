@@ -37,7 +37,10 @@ Preencher somente `.env.foundation`, a partir do exemplo. O bootstrap gera os ar
 | `DB_DATABASE`, `DB_TEST_DATABASE` | Principal e testing distintos, inclusive sem colisão por maiúsculas/minúsculas. Padrões derivados do slug e sufixo `_test`. |
 | `APP_LOCALE`, `APP_TIMEZONE`, `DISPLAY_TIMEZONE`, `SESSION_LIFETIME` | Localidade, fusos IANA e duração positiva da sessão; padrões no exemplo. |
 | `PWA_SHORT_NAME`, `PWA_DESCRIPTION`, `PWA_THEME_COLOR`, `PWA_BACKGROUND_COLOR` | Identidade pública da PWA; cores `#RRGGBB`, sem substituir o design system. |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SCHEME`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM_ADDRESS`, `SMTP_FROM_NAME` | Transporte de recuperação de senha; detalhes na seção SMTP abaixo. |
+| `MAIL_PROVIDER` | `smtp` ou `brevo`; ausente preserva SMTP em instalações existentes. Valor explícito inválido interrompe o bootstrap. |
+| `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | Remetente comum aos transportes; nome vazio deriva o nome do projeto. Brevo exige endereço explícito e remetente autorizado na conta do provedor. |
+| `BREVO_API_KEY` | Chave privada, obrigatória somente com `MAIL_PROVIDER=brevo`. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SCHEME`, `SMTP_USER`, `SMTP_PASS` | Exigidos conforme o transporte SMTP; host vazio o desabilita. `SMTP_FROM_ADDRESS`/`SMTP_FROM_NAME` continuam aceitos como fallback legado em SMTP. |
 
 Os quatro campos de acesso da PWA exigem o prefixo `PWA_`; nomes antigos são rejeitados. Em local, os campos de produção podem ficar vazios. Em produção, a URL PWA é obrigatória; para topologia diferente das derivações, preencher as três URLs explicitamente, por exemplo website no domínio principal e PWA/admin em subdomínios.
 
@@ -120,9 +123,15 @@ A verificação faz até 30 tentativas após ativar, com intervalo de 1s e timeo
 
 O estado registra fases, hashes e resultados das verificações do bootstrap.
 
-## SMTP e contas
+## E-mail e contas
 
-Host SMTP vazio desabilita envio. Host preenchido exige usuário/senha e remetente válidos; o exemplo Gmail contém placeholders a substituir. Porta padrão 587, esquema smtp/STARTTLS; smtps atende TLS direto, normalmente 465. Remetente/nome vazios derivam usuário/nome do projeto. Gmail usa senha de app. Valores geram MAIL_* e RECOVERY_ENABLED somente no Laravel; não há worker/Cron ou serviço adicional.
+O bootstrap valida as credenciais do provedor selecionado, sem consultar o serviço nem enviar mensagens. Gera `MAIL_MAILER`, remetente e apenas as credenciais ativas no `backend/.env`; ao trocar de provedor, limpa chave Brevo ou host/usuário/senha SMTP inativos no derivado. No central, manter somente o bloco do provedor escolhido; o outro não precisa existir. O exemplo deixa Brevo comentado para não duplicar `MAIL_PROVIDER`. Nunca usa fallback automático.
+
+SMTP mantém porta padrão 587, esquema smtp/STARTTLS; smtps atende TLS direto, normalmente 465. Host preenchido exige usuário/senha e remetente válido. `MAIL_FROM_*` tem prioridade; ausente/vazio em SMTP deriva `SMTP_FROM_ADDRESS`/`SMTP_USER` e `SMTP_FROM_NAME`/nome do projeto. Gmail usa senha de app. O exemplo contém placeholders a substituir.
+
+Brevo usa o transporte API oficial Symfony, compatível com PHP 8.2, registrado no Laravel. Chave e remetente ficam somente no backend; nenhuma configuração de e-mail vai para os arquivos públicos ou técnicos do Nuxt. `backend/.env.testing` usa `array`, recuperação desabilitada e chave Brevo/host/usuário/senha SMTP vazios. Não há worker ou serviço adicional.
+
+`RECOVERY_ENABLED=true` é gerado quando SMTP tem host configurado ou Brevo está selecionado e validado. Host vazio em SMTP usa `array` e desabilita recuperação; testing permanece desabilitado em ambos os casos. Trocar o provedor exige repetir o bootstrap para sincronizar os arquivos e limpar o cache de configuração. Testar pelo fluxo Esqueci minha senha de cada interface, sem endpoint/formulário adicional.
 
 Criação do administrador é comando explícito, não etapa automática do bootstrap. Cadastro de cliente libera acesso imediato, sem confirmação de e-mail. Separação de contas, cookies, brokers e links de recuperação está na [tabela de autenticação](03-arquitetura.md#autenticação-dos-clientes), sem configuração manual de outros arquivos env.
 

@@ -11,7 +11,7 @@ const entry = fileURLToPath(new URL('../index.mjs', import.meta.url));
 const runtime = process.env.FOUNDATION_RUNTIME_PACKAGE || fileURLToPath(new URL('../executor/package.json', import.meta.url));
 const example = parseCentral(await fs.readFile(new URL('../../../.env.foundation.example', import.meta.url), 'utf8'));
 // Deterministic Engine/Compose simulation; never connects to or mutates a real Docker Engine.
-async function fixture({ pending = false, production = false, desktop = false, httpFailure = false, npmFailure = false, buildFailure = false, pwaFailure = false, frontendNode = '22.23.4', guideCrlf = false, adminBuildFailure = false, adminHttpFailure = false, missingAdmin = false, missingShared = false, websiteBuildFailure = false, websiteHttpFailure = false, missingWebsite = false, missingWebsiteShared = false, websiteActivationFailure = false, websiteStartupFailures = 0 } = {}) {
+async function fixture({ mailProvider = 'smtp', pending = false, production = false, desktop = false, httpFailure = false, npmFailure = false, buildFailure = false, pwaFailure = false, frontendNode = '22.23.4', guideCrlf = false, adminBuildFailure = false, adminHttpFailure = false, missingAdmin = false, missingShared = false, websiteBuildFailure = false, websiteHttpFailure = false, missingWebsite = false, missingWebsiteShared = false, websiteActivationFailure = false, websiteStartupFailures = 0 } = {}) {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'foundation flow with spaces-'));
   const projects = tmp + '/projects', root = projects + '/product-a';
   await fs.mkdir(root + '/backend', { recursive: true }); await fs.mkdir(root + '/pwa'); await fs.mkdir(root + '/admin'); await fs.mkdir(root + '/website'); await fs.mkdir(root + '/shared/forms', { recursive: true }); await fs.writeFile(root + '/shared/forms/rules.js', 'export const fixture = true;'); await fs.mkdir(projects + '/infra'); await fs.mkdir(tmp + '/bin');
@@ -24,7 +24,7 @@ async function fixture({ pending = false, production = false, desktop = false, h
   await fs.writeFile(root + '/admin/package-lock.json', '{}');
   await fs.writeFile(root + '/website/package.json', JSON.stringify({ scripts: { dev: 'nuxt dev', build: 'nuxt build' } }));
   await fs.writeFile(root + '/website/package-lock.json', '{}');
-  const values = { ...example, SMTP_HOST: '', WEBSITE_LOCAL_DOMAIN: '', PROJECT_SLUG: 'product-a', PWA_LOCAL_DOMAIN: 'product-a.localhost', DB_DATABASE: 'product_a', DB_TEST_DATABASE: 'product_a_test', CONTAINER_PROJECTS_ROOT: projects, APP_ENV: production ? 'production' : 'local', PWA_PRODUCTION_URL: production ? 'https://example.com' : '', DB_PASSWORD: 'fixture$special #password' };
+  const values = { ...example, ...(mailProvider === 'brevo' ? { MAIL_FROM_ADDRESS: 'sender@example.test', MAIL_FROM_NAME: 'Test' } : {}), MAIL_PROVIDER: mailProvider, BREVO_API_KEY: mailProvider === 'brevo' ? 'PRIVATE-BREVO-FLOW' : '', SMTP_HOST: '', WEBSITE_LOCAL_DOMAIN: '', PROJECT_SLUG: 'product-a', PWA_LOCAL_DOMAIN: 'product-a.localhost', DB_DATABASE: 'product_a', DB_TEST_DATABASE: 'product_a_test', CONTAINER_PROJECTS_ROOT: projects, APP_ENV: production ? 'production' : 'local', PWA_PRODUCTION_URL: production ? 'https://example.com' : '', DB_PASSWORD: 'fixture$special #password' };
   await fs.writeFile(root + '/.env.foundation', Object.entries(values).map(([k, v]) => `${k}='${v}'`).join('\n'));
   const c = validate(values, root);
   const source = desktop ? '/run/desktop/mnt/host/c/var/www' : '/srv/apps';
@@ -310,5 +310,22 @@ test('bootstrap keeps tracked Git documents unchanged and ignores its environmen
     await run('git', ['check-ignore', '-q', '.foundation-installation.md'], { cwd: f.root });
     assert.match(result.stderr, /\.foundation-installation\.md/);
     assert.match(await fs.readFile(f.root + '/.foundation-installation.md', 'utf8'), /product-a-node/);
+  } finally { await f.cleanup(); }
+});
+
+
+test('fresh Brevo setup and reexecution keep mail credentials backend-only', async () => {
+  const f = await fixture({ mailProvider: 'brevo' });
+  try {
+    const first = await f.invoke(); assert.equal(first.code, 0, first.stdout + first.stderr);
+    const env = await fs.readFile(f.root + '/backend/.env', 'utf8');
+    assert.match(env, /MAIL_MAILER="brevo"/); assert.match(env, /BREVO_API_KEY="PRIVATE-BREVO-FLOW"/);
+    assert.match(env, /RECOVERY_ENABLED="true"/);
+    const second = await f.invoke(); assert.equal(second.code, 0, second.stdout + second.stderr);
+    assert.equal(await fs.readFile(f.root + '/backend/.env', 'utf8'), env);
+    let safe = first.stdout + first.stderr + second.stdout + second.stderr;
+    for (const file of ['backend/.env.testing', '.foundation-state.json', '.foundation-installation.md', 'pwa/.foundation.public.json', 'admin/.foundation.public.json', 'website/.foundation.public.json', 'website/.foundation.server.json']) safe += await fs.readFile(f.root + '/' + file, 'utf8');
+    assert.doesNotMatch(safe, /PRIVATE-BREVO-FLOW/);
+    const data = await f.data(); assert.equal(data.installs, 1); assert.equal(data.syncs, 2);
   } finally { await f.cleanup(); }
 });

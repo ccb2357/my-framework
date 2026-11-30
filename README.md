@@ -50,7 +50,7 @@ Base reutilizável para criar **websites, aplicativos PWA e painéis administrat
 - **PWA:** manifest, instalação em navegadores compatíveis, shell offline e atualização confirmada, preservando campos e abas em uso.
 - **API e testes:** Laravel/Sanctum, sessão/CSRF, diagnósticos HTTP/JSON, isolamento do banco testing e testes automatizados.
 
-Clientes têm cadastro público, login/logout e área protegida no website e na PWA, com acesso imediato, sem confirmação de e-mail. O admin tem login/logout independentes, conta criada por comando e Dashboard protegida. Ambos recuperam a senha por e-mail, com SMTP centralizado e tokens separados. Regras de negócio pertencem ao aplicativo derivado. Offline cobre a interface estática; não implementa edição/sincronização de registros. O formulário Hello não grava dados.
+Clientes têm cadastro público, login/logout e área protegida no website e na PWA, com acesso imediato, sem confirmação de e-mail. O admin tem login/logout independentes, conta criada por comando e Dashboard protegida. Ambos recuperam a senha por e-mail, com SMTP ou Brevo API centralizados e tokens separados. Regras de negócio pertencem ao aplicativo derivado. Offline cobre a interface estática; não implementa edição/sincronização de registros. O formulário Hello não grava dados.
 
 ## Stack
 
@@ -155,6 +155,10 @@ Um único worker em `pwa/src/sw.js` atende precache, offline e atualização con
 | `AGENTS.md`, `RULES.md`, `MEMORY.md` | Orientação, regras obrigatórias e registros específicos do projeto |
 
 O website não reutiliza componentes/CSS do admin ou da PWA. As três interfaces reutilizam somente a lógica de `shared/forms/`, com dependências próprias. Website e PWA compartilham a sessão de cliente nos domínios configurados; o admin continua isolado.
+
+## Envio de e-mail
+
+No `.env.foundation`, mantenha somente o bloco **SMTP (Gmail ou outro)** ou **Brevo**. O outro não precisa existir. Preencha os dados, repita o bootstrap e teste em **Esqueci minha senha**. Exemplos no [manual](instalacao-my-framework.md#recuperação-de-senha-por-e-mail).
 
 ## Convenções de desenvolvimento
 

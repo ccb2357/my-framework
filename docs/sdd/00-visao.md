@@ -14,7 +14,9 @@ A interface é definida pelo endereço acessado. Framework7 e shadcn-vue não se
 
 PWA e website compartilham a conta e a sessão do cliente: cadastro público com acesso imediato, login/logout, recuperação de senha e área protegida. Não exigem confirmação de e-mail.
 
-O admin usa conta, sessão e autenticação independentes. A base entrega um administrador criado por comando e uma Hello Dashboard protegida, sem cadastro administrativo público. A recuperação de senha usa SMTP, com tokens separados entre clientes e administrador, sem login automático após redefinir a senha.
+O admin usa conta, sessão e autenticação independentes. A base entrega um administrador criado por comando e uma Hello Dashboard protegida, sem cadastro administrativo público. A recuperação de senha usa SMTP ou Brevo API, com tokens separados entre clientes e administrador, sem login automático após redefinir a senha.
+
+O backend usa o provedor selecionado em `.env.foundation` para recuperar senhas nas três interfaces. O teste de envio é o próprio fluxo de recuperação, sem formulário ou endpoint administrativo adicional.
 
 ## Entrega e limites
 
