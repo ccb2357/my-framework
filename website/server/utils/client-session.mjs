@@ -1,5 +1,6 @@
 import { backendFetch } from './backend-fetch.mjs';
 export async function readClientSession(config, cookieHeader = '', fetcher = backendFetch) {
+  if (config.backendEnabled === false) return { status: 404 };
   // Only the client cookie goes to Laravel. Never forward administrator cookies, bearer tokens or arbitrary headers/URLs.
   const cookies = cookieHeader.split(';').map(part => part.trim()).filter(part => part.startsWith(config.clientSessionCookie + '='));
   if (cookies.length !== 1 || cookies[0].length > 16384) return { status: 401 };

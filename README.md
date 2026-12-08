@@ -124,11 +124,11 @@ Status faz consulta real, sem cache: HTTP 200 saudável ou 503 indisponível. Fa
 
 O website SSR usa a própria origem HTTPS para consultar o backend em produção; no ambiente local, usa o endereço interno do Nginx.
 
-Em produção, `NGINX_CERT_NAME` no central permite usar um certificado cobrindo as três interfaces; vazio mantém caminhos por host. Os blocos gerados devem ser aplicados manualmente no Nginx.
+Em produção, `NGINX_CERT_NAME` no central permite usar um certificado cobrindo as interfaces habilitadas; vazio mantém caminhos por host. Os blocos gerados devem ser aplicados manualmente no Nginx.
 
 Executor temporário `my-framework-bootstrap:0.1.0`, construído de `scripts/bootstrap/Dockerfile` e executado com docker run --rm. Acessa o Engine existente, com dependências próprias; sem Docker-in-Docker, outro Compose, serviço de bootstrap ou atalhos no host.
 
-Descobre serviços por labels/mounts reais, preserva a identidade Compose e mapeia caminhos host↔contêiner. Verifica recursos e portas efetivos; gera `.foundation-installation.md` ignorado pelo Git com os trechos e resumo do ambiente, sem editar README/manual versionados nem a infraestrutura compartilhada; inicia/recria exclusivamente o website quando o build esperado ainda não estiver acessível. Código **0**: backend/build/HTTP verificados; **1**: erro; **2**: integração manual pendente.
+Descobre serviços por labels/mounts reais, preserva a identidade Compose e mapeia caminhos host↔contêiner. Verifica recursos e portas efetivos; gera `.foundation-installation.md` ignorado pelo Git com os trechos e resumo do ambiente, sem editar README/manual versionados nem a infraestrutura compartilhada; inicia/recria exclusivamente o website quando o build esperado ainda não estiver acessível. Código **0**: componentes habilitados/build/HTTP verificados; **1**: erro; **2**: integração manual pendente.
 
 Dependências PHP e Node ficam em volumes exclusivos; vendor real é conferido antes do Composer para reduzir lentidão no Windows. Reexecução preserva chaves, dados e dependências inalteradas. Lock bloqueia concorrência; `.foundation-state.json` registra estado sem segredos. Mudança de slug/pasta/bancos/volumes inicializados exige migração explícita. [Contrato do ambiente](docs/sdd/04-ambiente.md).
 
@@ -155,6 +155,25 @@ Um único worker em `pwa/src/sw.js` atende precache, offline e atualização con
 | `AGENTS.md`, `RULES.md`, `MEMORY.md` | Orientação, regras obrigatórias e registros específicos do projeto |
 
 O website não reutiliza componentes/CSS do admin ou da PWA. As três interfaces reutilizam somente a lógica de `shared/forms/`, com dependências próprias. Website e PWA compartilham a sessão de cliente nos domínios configurados; o admin continua isolado.
+
+## Seleção dos componentes
+
+Os quatro campos `PWA_ENABLED`, `ADMIN_ENABLED`, `WEBSITE_ENABLED` e `BACKEND_ENABLED` aceitam somente `true` ou `false`. Cada campo ausente equivale a `true`, preservando instalações existentes. O exemplo mantém a fundação completa habilitada.
+
+Para uma PWA independente, como um jogo com dados locais:
+
+```env
+PWA_ENABLED=true
+ADMIN_ENABLED=false
+WEBSITE_ENABLED=false
+BACKEND_ENABLED=false
+```
+
+Laravel e MySQL são habilitados juntos por `BACKEND_ENABLED`; o admin exige backend. Ao menos uma interface deve estar habilitada. PWA e website podem operar com ou sem backend. Sem PWA, uma interface publicada em produção precisa de sua própria URL explícita.
+
+A seleção controla validação, descoberta da infraestrutura, geração de arquivos/Compose/Nginx, portas, dependências, migrations, builds, ativação e verificações HTTP. Somente hosts habilitados exigem DNS/HTTPS. Desabilitar preserva arquivos, configurações privadas, builds, bancos, volumes e contêineres existentes; não os apaga, não os para e não remove blocos Nginx automaticamente. Remoção de recursos antigos é uma decisão manual.
+
+Sem backend, a PWA publica arquivos estáticos com manifest/service worker e não oferece login, recuperação ou diagnóstico Laravel. O website mantém SSR/Formulário demonstrativo, sem conta/conteúdo dinâmico do Laravel. Dados locais de negócio pertencem ao produto. Com backend ativo, o comportamento das autenticações permanece o mesmo nas interfaces habilitadas.
 
 ## Envio de e-mail
 

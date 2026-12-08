@@ -13,6 +13,21 @@ Prepare o arquivo de configuração central **manualmente**:
    - Se `.env.foundation` já existir, mantenha o arquivo atual; não o substitua pelo exemplo.
    - Abra `.env.foundation` no VSCode ou em outro editor de texto, confira os campos e salve as alterações.
 
+### Escolher componentes
+
+Os quatro campos ausentes mantêm tudo habilitado. Para usar **somente PWA, sem Laravel/MySQL**:
+
+```env
+PWA_ENABLED=true
+ADMIN_ENABLED=false
+WEBSITE_ENABLED=false
+BACKEND_ENABLED=false
+```
+
+Preencha apenas domínio/URL e portas da PWA. Não precisa de PHP-FPM, banco, SMTP, admin, website ou seus certificados. Aplique somente os trechos de `.foundation-installation.md`; ignore neste guia as etapas dos componentes desabilitados. O bootstrap instala/publica apenas os habilitados.
+
+Backend inclui Laravel e MySQL; admin exige backend. PWA/website aceitam backend ligado ou desligado. Para a fundação completa, use `true` nos quatro campos. Desabilitar não apaga arquivos, bancos ou volumes nem para contêineres existentes. Após mudar a seleção, repita o bootstrap; `--force` só é exigido para backend em produção.
+
 Os exemplos deste guia usam:
 
 | Interface | Domínio local | Dev | Prévia |
@@ -36,7 +51,7 @@ Os exemplos deste guia usam:
 - `PWA_DEV_PORT` e `PWA_PREVIEW_PORT`: desenvolvimento e prévia da PWA.
 - `ADMIN_DEV_PORT` e `ADMIN_PREVIEW_PORT`: desenvolvimento e prévia do admin.
 - `WEBSITE_DEV_PORT`: desenvolvimento do website (5184).
-- As cinco portas devem ser diferentes e estar livres.
+- Somente as portas habilitadas precisam ser diferentes e estar livres.
 
 **Produção — na VPS:**
 
@@ -45,13 +60,13 @@ Os exemplos deste guia usam:
 - `ADMIN_PRODUCTION_URL`: endereço HTTPS do admin, por exemplo `https://admin.meu-dominio.com.br`.
 - `WEBSITE_PRODUCTION_URL`: endereço HTTPS do website, por exemplo `https://meu-dominio.com.br`.
 - PWA e website devem pertencer ao mesmo domínio de sessão; não use domínios independentes.
-- Configure DNS e HTTPS para os três domínios. O contêiner do website também precisa alcançar seu domínio HTTPS para consultar o backend.
-- `NGINX_CERT_NAME`: nome do certificado compartilhado em `/etc/letsencrypt/live/<nome>`. Exemplo: `NGINX_CERT_NAME=my-framework.meu-dominio.com.br`. O certificado deve cobrir os três hosts. Vazio mantém um caminho por host.
+- Configure DNS e HTTPS somente para os domínios habilitados. O contêiner do website também precisa alcançar seu domínio HTTPS para consultar o backend.
+- `NGINX_CERT_NAME`: nome do certificado compartilhado em `/etc/letsencrypt/live/<nome>`. Exemplo: `NGINX_CERT_NAME=my-framework.meu-dominio.com.br`. O certificado deve cobrir os hosts habilitados. Vazio mantém um caminho por host.
 - Após definir o nome, execute o bootstrap e aplique os blocos Nginx gerados; ele não emite certificados nem edita o Nginx.
 
 O bootstrap gera `.foundation-installation.md` na raiz, com os blocos Compose/Nginx e resumo do ambiente. Use esse arquivo quando houver pendência de infraestrutura.
 
-**O bootstrap gera os arquivos internos do Laravel/testing e as configurações públicas das três interfaces, preservando as chaves existentes; não é necessário criar ou preencher esses arquivos manualmente.**
+**Com backend ativo, o bootstrap gera os arquivos internos do Laravel/testing e as configurações públicas das interfaces habilitadas, preservando as chaves existentes; não é necessário criar ou preencher esses arquivos manualmente.**
 
 <!-- BEGIN FOUNDATION INSTALL INFRA -->
 

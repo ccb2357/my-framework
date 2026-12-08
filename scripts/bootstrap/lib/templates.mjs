@@ -33,16 +33,21 @@ export function composeSnippet(c, d) {
         profiles:
             - dev
 `;
+  const volumes = [
+    ...(c.BACKEND_ENABLED ? [c.vendorVolume] : []), ...(c.PWA_ENABLED ? [c.modulesVolume] : []),
+    ...(c.ADMIN_ENABLED ? [c.adminModulesVolume] : []), ...(c.WEBSITE_ENABLED ? [c.websiteModulesVolume] : []),
+  ];
   return `# Mesclar no Compose existente.
 services:
-${service(c.nodeService, c.frontend, c.modulesVolume, c.PWA_DEV_PORT)}${service(c.adminNodeService, c.admin, c.adminModulesVolume, c.ADMIN_DEV_PORT)}${websiteServiceSnippet(c, d)}    ${c.PHP_SERVICE}:
+${c.PWA_ENABLED ? service(c.nodeService, c.frontend, c.modulesVolume, c.PWA_DEV_PORT) : ''}${c.ADMIN_ENABLED ? service(c.adminNodeService, c.admin, c.adminModulesVolume, c.ADMIN_DEV_PORT) : ''}${c.WEBSITE_ENABLED ? websiteServiceSnippet(c, d) : ''}${c.BACKEND_ENABLED ? `    ${c.PHP_SERVICE}:
         volumes:
             # Acrescentar aos mounts existentes:
             - ${c.vendorVolume}:${c.backend}/vendor
-volumes:
-${[c.vendorVolume, c.modulesVolume, c.adminModulesVolume, c.websiteModulesVolume].map(name => `    ${name}:
+` : ''}volumes:
+${volumes.map(name => `    ${name}:
         name: ${name}
 `).join('')}`;
+
 }
 export function websiteServiceSnippet(c, d) {
   return `    ${c.websiteService}:
@@ -71,13 +76,9 @@ export function websiteServiceSnippet(c, d) {
             - website
 `;
 }
-export function websiteNginxSnippet(c) {
-  const host = new URL(c.websiteUrl).hostname;
-  const common = `    server_name ${host};
-    charset utf-8;
-    resolver 127.0.0.11 valid=10s ipv6=off;
-    location ~ /\\. { deny all; }
-    location ~ ^/(api|sanctum|up|status)(/|$) { rewrite ^ /index.php last; }
+function backendLocations(c) {
+  if (!c.BACKEND_ENABLED) return 'location ~ ^/(api|sanctum|up|status)(/|$) { return 404; }';
+  return `location ~ ^/(api|sanctum|up|status)(/|$) { rewrite ^ /index.php last; }
     location = /index.php {
         internal;
         include fastcgi_params;
@@ -86,7 +87,18 @@ export function websiteNginxSnippet(c) {
         fastcgi_param DOCUMENT_ROOT ${q(c.backend + '/public')};
         ${c.APP_ENV === 'production' ? 'fastcgi_param HTTPS on;' : ''}
         add_header Cache-Control "no-store" always;
-    }
+    }`;
+}
+export function enabledSites(c) {
+  return [...(c.PWA_ENABLED ? [nginxSnippet(c)] : []), ...(c.ADMIN_ENABLED ? [nginxSnippet(c, true)] : []), ...(c.WEBSITE_ENABLED ? [websiteNginxSnippet(c)] : [])];
+}
+export function websiteNginxSnippet(c) {
+  const host = new URL(c.websiteUrl).hostname;
+  const common = `    server_name ${host};
+    charset utf-8;
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    location ~ /\\. { deny all; }
+    ${backendLocations(c)}
     location ~* \\.php(/|$) { return 404; }
     location / {
         set $website_upstream ${c.websiteService}:3000;
@@ -101,7 +113,7 @@ export function websiteNginxSnippet(c) {
   return `# WEBSITE FOUNDATION: ${c.PROJECT_SLUG}\nserver {\n    listen 80;\n    server_name ${host};\n    location /.well-known/acme-challenge/ { root /var/www/certbot; }\n    location / { return 301 https://$host$request_uri; }\n}\nserver {\n    listen 443 ssl;\n    ssl_certificate /etc/letsencrypt/live/${c.NGINX_CERT_NAME || host}/fullchain.pem;\n    ssl_certificate_key /etc/letsencrypt/live/${c.NGINX_CERT_NAME || host}/privkey.pem;\n${common}}\n`;
 }
 export function websitePublicConfiguration(c) {
-  return { name: c.PROJECT_NAME, slug: c.PROJECT_SLUG, locale: c.APP_LOCALE.replace('_', '-'), websiteUrl: c.websiteUrl, pwaUrl: c.appUrl, buildId: c.websiteBuildId };
+  return { name: c.PROJECT_NAME, slug: c.PROJECT_SLUG, locale: c.APP_LOCALE.replace('_', '-'), websiteUrl: c.websiteUrl, pwaUrl: c.PWA_ENABLED ? c.appUrl : '', backendEnabled: c.BACKEND_ENABLED, buildId: c.websiteBuildId };
 }
 export function nuxtCmd(c, d) {
   const cmdPath = value => {
@@ -125,16 +137,7 @@ export function nginxSnippet(c, administrative = false) {
     location = /index.html { try_files $uri =404; add_header Cache-Control "no-cache" always; }
     location /assets/ { try_files $uri =404; add_header Cache-Control "public, max-age=31536000, immutable"; }
     location ~ /\\. { deny all; }
-    location ~ ^/(api|sanctum|up|status)(/|$) { rewrite ^ /index.php last; }
-    location = /index.php {
-        internal;
-        include fastcgi_params;
-        fastcgi_pass ${c.PHP_SERVICE}:9000;
-        fastcgi_param SCRIPT_FILENAME ${q(c.backend + '/public/index.php')};
-        fastcgi_param DOCUMENT_ROOT ${q(c.backend + '/public')};
-        ${c.APP_ENV === 'production' ? 'fastcgi_param HTTPS on;' : ''}
-        add_header Cache-Control "no-store" always;
-    }
+    ${backendLocations(c)}
     location ~* \\.php(/|$) { return 404; }
     location / { try_files $uri $uri/ /index.html; }
 `;
@@ -155,7 +158,7 @@ export function viteCmd(c, d, administrative = false) {
 }
 export function publicConfiguration(c) {
   return {
-    app: { name: c.PROJECT_NAME, slug: c.PROJECT_SLUG, locale: c.APP_LOCALE.replace('_', '-'), displayTimezone: c.DISPLAY_TIMEZONE, appUrl: c.appUrl, apiBase: '/api/v1', themeColor: c.PWA_THEME_COLOR, shortName: c.PWA_SHORT_NAME, description: c.PWA_DESCRIPTION, backgroundColor: c.PWA_BACKGROUND_COLOR },
+    app: { name: c.PROJECT_NAME, slug: c.PROJECT_SLUG, locale: c.APP_LOCALE.replace('_', '-'), displayTimezone: c.DISPLAY_TIMEZONE, appUrl: c.appUrl, apiBase: '/api/v1', themeColor: c.PWA_THEME_COLOR, shortName: c.PWA_SHORT_NAME, description: c.PWA_DESCRIPTION, backgroundColor: c.PWA_BACKGROUND_COLOR, backendEnabled: c.BACKEND_ENABLED },
     vite: { proxyTarget: c.NGINX_INTERNAL_URL, proxyHost: new URL(c.appUrl).host, devPort: c.PWA_DEV_PORT, previewPort: c.PWA_PREVIEW_PORT },
   };
 }
@@ -166,29 +169,39 @@ export function adminPublicConfiguration(c) {
   };
 }
 export function websiteServerConfiguration(c) {
-  return { backendTarget: websiteBackendTarget(c), backendHost: new URL(c.websiteUrl).host, websiteUrl: c.websiteUrl, devPort: c.WEBSITE_DEV_PORT, clientSessionCookie: c.clientSessionCookie };
+  return { backendEnabled: c.BACKEND_ENABLED, backendTarget: websiteBackendTarget(c), backendHost: new URL(c.websiteUrl).host, websiteUrl: c.websiteUrl, devPort: c.WEBSITE_DEV_PORT, clientSessionCookie: c.clientSessionCookie };
 }
 export async function generate(c, d) {
-  c.websiteBuildId = await websiteBuildId(c);
-  await writeAtomic(path.join(c.website, '.foundation.server.json'), JSON.stringify(websiteServerConfiguration(c), null, 2) + '\n');
-  await writeAtomic(path.join(c.website, '.foundation.public.json'), JSON.stringify(websitePublicConfiguration(c), null, 2) + '\n');
-  await writeAtomic(path.join(c.website, 'nuxt.cmd'), nuxtCmd(c, d));
-  await writeAtomic(path.join(c.admin, '.foundation.public.json'), JSON.stringify(adminPublicConfiguration(c), null, 2) + '\n');
-  await writeAtomic(path.join(c.admin, 'vite.cmd'), viteCmd(c, d, true));
-  await writeAtomic(path.join(c.frontend, '.foundation.public.json'), JSON.stringify(publicConfiguration(c), null, 2) + '\n');
+  if (c.WEBSITE_ENABLED) {
+    c.websiteBuildId = await websiteBuildId(c);
+    await writeAtomic(path.join(c.website, '.foundation.server.json'), JSON.stringify(websiteServerConfiguration(c), null, 2) + '\n');
+    await writeAtomic(path.join(c.website, '.foundation.public.json'), JSON.stringify(websitePublicConfiguration(c), null, 2) + '\n');
+    await writeAtomic(path.join(c.website, 'nuxt.cmd'), nuxtCmd(c, d));
+  }
+  if (c.ADMIN_ENABLED) {
+    await writeAtomic(path.join(c.admin, '.foundation.public.json'), JSON.stringify(adminPublicConfiguration(c), null, 2) + '\n');
+    await writeAtomic(path.join(c.admin, 'vite.cmd'), viteCmd(c, d, true));
+  }
+  if (c.PWA_ENABLED) {
+    await writeAtomic(path.join(c.frontend, '.foundation.public.json'), JSON.stringify(publicConfiguration(c), null, 2) + '\n');
+    await writeAtomic(path.join(c.frontend, 'vite.cmd'), viteCmd(c, d));
+  }
   const guidePath = path.join(c.root, 'instalacao-my-framework.md');
   const guide = await readOptional(guidePath);
   const infraBlock = /<!-- BEGIN FOUNDATION INSTALL INFRA -->[\s\S]*?<!-- END FOUNDATION INSTALL INFRA -->/;
   requireThat(infraBlock.test(guide), 'instalacao-my-framework.md ausente ou sem bloco gerenciado. Restaure o guia da entrega antes de executar o bootstrap.');
   const renderedGuide = guide.replace(infraBlock, () => installationInfra(c, d));
-  const file = path.join(c.frontend, 'vite.cmd');
-  await writeAtomic(file, viteCmd(c, d));
-  const summary = `<!-- BEGIN FOUNDATION IDENTITY -->\n| Campo | Valor |\n| --- | --- |\n| Projeto | ${c.PROJECT_NAME.replaceAll('|', '\\|')} |\n| Slug | ${c.PROJECT_SLUG} |\n| Ambiente | ${c.APP_ENV} |\n| URL | ${c.appUrl} |\n| Dev / preview | ${c.PWA_DEV_PORT} / ${c.PWA_PREVIEW_PORT} |\n| Serviço / Compose | ${c.nodeService} / ${d.project} |\n| Volumes | ${c.vendorVolume}, ${c.modulesVolume} |\n| Bancos | ${c.DB_DATABASE}, ${c.DB_TEST_DATABASE} |\n| Admin | ${c.adminUrl} |\n| Admin dev / preview | ${c.ADMIN_DEV_PORT} / ${c.ADMIN_PREVIEW_PORT} |\n| Website | ${c.websiteUrl} |\n| Website dev | ${c.WEBSITE_DEV_PORT} |\n| Fundação | 2.0.0 |\n<!-- END FOUNDATION IDENTITY -->`;
+  const rows = [['Projeto', c.PROJECT_NAME], ['Slug', c.PROJECT_SLUG], ['Ambiente', c.APP_ENV], ['Compose', d.project]];
+  if (c.PWA_ENABLED) rows.push(['PWA', c.appUrl], ['PWA dev / preview', `${c.PWA_DEV_PORT} / ${c.PWA_PREVIEW_PORT}`]);
+  if (c.ADMIN_ENABLED) rows.push(['Admin', c.adminUrl], ['Admin dev / preview', `${c.ADMIN_DEV_PORT} / ${c.ADMIN_PREVIEW_PORT}`]);
+  if (c.WEBSITE_ENABLED) rows.push(['Website', c.websiteUrl], ['Website dev', c.WEBSITE_DEV_PORT]);
+  if (c.BACKEND_ENABLED) rows.push(['Bancos', `${c.DB_DATABASE}, ${c.DB_TEST_DATABASE}`]);
+  const summary = '<!-- BEGIN FOUNDATION IDENTITY -->\n| Campo | Valor |\n| --- | --- |\n' + rows.map(([key, value]) => `| ${key} | ${String(value).replaceAll('|', '\\|')} |`).join('\n') + '\n<!-- END FOUNDATION IDENTITY -->';
   await writeAtomic(path.join(c.root, '.foundation-installation.md'), renderedGuide.trimEnd() + '\n\n' + summary + '\n');
 }
 export function installationInfra(c, d) {
   const compose = composeSnippet(c, d);
-  const phpStart = compose.indexOf(`    ${c.PHP_SERVICE}:\n`);
+  const phpStart = c.BACKEND_ENABLED ? compose.indexOf(`    ${c.PHP_SERVICE}:\n`) : compose.indexOf('volumes:\n');
   const volumesStart = compose.indexOf('\nvolumes:\n');
   const node = compose.slice(compose.indexOf('services:\n'), phpStart).trimEnd();
   const volumes = compose.slice(volumesStart + 1).trimEnd();
@@ -198,17 +211,17 @@ export function installationInfra(c, d) {
     '### 2.1 Serviços Node no Compose existente',
     'Arquivo de destino: `' + d.mapping.toHost(d.internalFiles[0]) + '`.',
     '```yaml\n' + node + '\n```',
-    '### 2.2 Mount vendor no PHP-FPM existente',
+    ...(c.BACKEND_ENABLED ? ['### 2.2 Mount vendor no PHP-FPM existente',
     'No mesmo Compose, localizar `services.' + c.PHP_SERVICE + '.volumes` e acrescentar somente a linha abaixo. Preservar os mounts atuais; não criar outro serviço PHP nem substituir sua lista de volumes.',
-    '```yaml\n- ' + c.vendorVolume + ':' + c.backend + '/vendor\n```',
+    '```yaml\n- ' + c.vendorVolume + ':' + c.backend + '/vendor\n```'] : []),
     '### 2.3 Declaração dos volumes ao final do Compose',
     'No mesmo arquivo, mesclar estas declarações no bloco `volumes` de nível raiz, no mesmo nível de `services` e `networks`.',
     '```yaml\n' + volumes + '\n```',
     '### 2.4 Sites Nginx',
-    'No arquivo de sites ativo do Nginx, acrescentar o bloco abaixo preservando os outros sites. Nesta infraestrutura local, o destino é `C:\\var\\www\\infra\\nginx\\sites_local.conf`. Em produção, usar o arquivo realmente montado. NGINX_CERT_NAME define o certificado compartilhado das três interfaces; vazio usa o nome de cada host. O certificado escolhido deve cobrir os três domínios. PWA: `pwa/dist`; admin: `admin/dist`; website: proxy para Nuxt. Rotas técnicas seguem para Laravel. Substitua o bloco anterior deste projeto, sem duplicar o server_name.',
-    '```nginx\n' + (nginxSnippet(c) + '\n' + nginxSnippet(c, true) + '\n' + websiteNginxSnippet(c)).trimEnd() + '\n```',
+    'No arquivo de sites ativo do Nginx, acrescentar o bloco abaixo preservando os outros sites. Nesta infraestrutura local, o destino é `C:\\var\\www\\infra\\nginx\\sites_local.conf`. Em produção, usar o arquivo realmente montado. NGINX_CERT_NAME define o certificado compartilhado; vazio usa o nome de cada host habilitado. O certificado escolhido deve cobrir somente os domínios habilitados. PWA: `pwa/dist`; admin: `admin/dist`; website: proxy para Nuxt. Rotas técnicas seguem para Laravel somente com backend ativo; sem backend retornam 404. Substitua o bloco anterior deste projeto, sem duplicar o server_name.',
+    '```nginx\n' + enabledSites(c).join('\n').trimEnd() + '\n```',
     '<!-- END FOUNDATION INSTALL INFRA -->',
   ].join('\n\n');
 }
 export function normalizeNginx(value) { return value.replace(/#[^\n]*/g, '').replace(/\s+/g, ''); }
-export function siteApplied(output, c) { return [nginxSnippet(c), nginxSnippet(c, true), websiteNginxSnippet(c)].every(site => normalizeNginx(output).includes(normalizeNginx(site))); }
+export function siteApplied(output, c) { return enabledSites(c).every(site => normalizeNginx(output).includes(normalizeNginx(site))); }

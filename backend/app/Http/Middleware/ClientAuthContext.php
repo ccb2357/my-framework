@@ -13,7 +13,7 @@ class ClientAuthContext
             return $next($request);
         }
         // Validate every client session entry point before cookies/session/CSRF.
-        $hosts = array_filter([parse_url(config('app.url'), PHP_URL_HOST), parse_url(config('foundation.website_url') ?? '', PHP_URL_HOST)]);
+        $hosts = array_filter([config('foundation.pwa_enabled', true) ? parse_url(config('app.url'), PHP_URL_HOST) : null, config('foundation.website_enabled', true) ? parse_url(config('foundation.website_url') ?? '', PHP_URL_HOST) : null]);
         abort_unless(in_array($request->getHost(), $hosts, true), 403);
         $origin = $request->headers->get('Origin');
         if ($origin !== null) {

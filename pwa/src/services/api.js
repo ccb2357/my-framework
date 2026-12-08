@@ -6,6 +6,7 @@ const readCookie = name => {
   try { return raw ? decodeURIComponent(raw.slice(name.length + 1)) : ''; } catch { return ''; }
 };
 export async function apiRequest(path, { method = 'GET', json, signal, csrfRefresh = false, fetcher = globalThis.fetch } = {}) {
+  if (typeof __FOUNDATION_APP__ !== 'undefined' && __FOUNDATION_APP__.backendEnabled === false) throw new ApiError('Backend desabilitado.', 404);
   if (!path.startsWith('/api/v1/') || path.startsWith('//')) throw new ApiError('Rota de API inválida.');
   const headers = { Accept: 'application/json' };
   if (!['GET', 'HEAD', 'OPTIONS'].includes(method.toUpperCase())) {

@@ -9,6 +9,7 @@ class AdminContext
 {
     public function handle(Request $request, Closure $next)
     {
+        abort_unless(config('foundation.admin_enabled', true), 403);
         $url = config('foundation.admin_url');
         abort_unless(is_string($url) && $url !== '' && $request->getHost() === parse_url($url, PHP_URL_HOST), 403);
         $origin = $request->headers->get('Origin');

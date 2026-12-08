@@ -4,13 +4,13 @@
     <div class="app-content">
       <f7-block>
         <h1 class="app-heading">Hello</h1>
-        <p>Bem-vindo à {{ appConfig.name }}. Experimente os componentes oficiais e confira a integração com o backend.</p>
+        <p>Bem-vindo à {{ appConfig.name }}. Experimente os componentes oficiais <span v-if="appConfig.backendEnabled !== false">e confira a integração com o backend</span>.</p>
         <p class="app-note">As demonstrações usam dados locais e não gravam registros.</p>
       </f7-block>
 
-      <f7-block-title>Integração real</f7-block-title>
-      <BackendStatus />
-      <ClientAccess />
+      <f7-block-title v-if="appConfig.backendEnabled !== false">Integração real</f7-block-title>
+      <BackendStatus v-if="appConfig.backendEnabled !== false" />
+      <ClientAccess v-if="appConfig.backendEnabled !== false" />
 
       <f7-block-title>Grid responsivo</f7-block-title>
       <f7-block>
@@ -198,7 +198,7 @@ async function setup() {
   });
   destroyForm = initDemoForm(form.value, () => track(f7.dialog.alert('Campos válidos. Nenhum dado foi salvo ou enviado.', 'Formulário validado')), value => { phoneValue.value = value; });
 }
-function refreshAccess() { clientAuth.check().catch(() => {}); }
+function refreshAccess() { if (appConfig.backendEnabled === false) return; clientAuth.check().catch(() => {}); }
 function dispose() {
   autocomplete?.destroy(); autocomplete = undefined;
   destroyForm?.(); destroyForm = undefined;

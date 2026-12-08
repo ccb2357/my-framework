@@ -1,6 +1,7 @@
 import { backendFetch } from './backend-fetch.mjs';
 import { publicContentResource } from '../../app/services/public-content.js';
 export async function readPublicContent(config, fetcher = backendFetch) {
+  if (config.backendEnabled === false) return { status: 404 };
   try {
     const response = await fetcher(new URL('/api/v1/website/content', config.backendTarget), {
       headers: { Accept: 'application/json', Host: config.backendHost, Origin: config.websiteUrl },

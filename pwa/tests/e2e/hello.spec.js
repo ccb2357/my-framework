@@ -1,6 +1,9 @@
 import { test, expect, open } from './fixtures.js';
+import fs from 'node:fs';
+const publicConfig = JSON.parse(fs.readFileSync(new URL('../../.foundation.public.json', import.meta.url), 'utf8'));
 
 test('status real do cliente não mantém OK após falha ou offline', async ({ page, context }) => {
+  test.skip(publicConfig.app.backendEnabled === false, 'Backend desabilitado neste build.');
   await open(page);
   const status = page.getByTestId('backend-status');
   await expect(status).toContainText('Backend: OK');

@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 export function readServerConfiguration() {
   const source = JSON.parse(fs.readFileSync(new URL('../.foundation.server.json', import.meta.url), 'utf8'));
-  const config = {};
+  const config = { backendEnabled: source.backendEnabled !== false };
+  if (!config.backendEnabled) return { backendEnabled: false, websiteUrl: source.websiteUrl, devPort: Number(source.devPort) };
   for (const key of ['backendTarget', 'backendHost', 'websiteUrl', 'clientSessionCookie']) {
     if (typeof source[key] !== 'string' || !source[key]) throw new Error('Execute o bootstrap para preparar a configuração de servidor do website.');
     config[key] = source[key];

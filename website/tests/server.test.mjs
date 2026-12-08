@@ -17,8 +17,10 @@ test('production server renders Hello, styles and icons without JavaScript and h
   const port = listener.address().port;
   await new Promise(resolve => listener.close(resolve));
   const pointer = fs.readFileSync(new URL('../.foundation-build.json', import.meta.url), 'utf8');
+  let backendCalls = 0;
   let content = { title: 'First public title', body: 'First public body', updatedAt: '2026-11-19T12:00:00Z' }, contentFailure = false;
   const backend = http.createServer((req, res) => {
+    backendCalls++;
     assert.equal(req.headers.host, 'website.example.test');
     res.setHeader('content-type', 'application/json');
     if (req.url === '/api/v1/website/content') {
@@ -51,6 +53,7 @@ test('production server renders Hello, styles and icons without JavaScript and h
     assert.doesNotMatch(html, /document is not defined|window is not defined/);
     assert.match(html, /<svg[^>]*[\s\S]*<circle/);
     assert.ok(html.includes(buildId));
+    if (config.backendEnabled) {
     assert.ok(html.includes('First public title'));
     assert.ok(html.includes('First public body'));
     assert.ok(html.includes(config.pwaUrl));
@@ -80,6 +83,11 @@ test('production server renders Hello, styles and icons without JavaScript and h
       assert.doesNotMatch(content, /signed-a|signed-b|backendTarget|clientSessionCookie|website.example.test/);
     }
     assert.equal((await account()).status, 302);
+    } else {
+      assert.doesNotMatch(html, /data-dynamic-content|href="\/entrar\/"|href="\/conta\/"/);
+      for (const route of ['/_content', '/_session', '/entrar/', '/cadastro/', '/conta/', '/esqueci-senha/', '/redefinir-senha/']) assert.equal((await fetch(`http://127.0.0.1:${port}${route}`)).status, 404);
+      assert.equal(backendCalls, 0);
+    }
     const css = html.match(/href="([^"]+\.css)"/);
     assert.ok(css);
     const asset = await fetch(new URL(css[1], `http://127.0.0.1:${port}`));
@@ -95,7 +103,7 @@ test('production server renders Hello, styles and icons without JavaScript and h
 
 test('public configuration ignores unknown fields and website owns its dependencies', () => {
   const config = readConfiguration();
-  assert.deepEqual(Object.keys(config).sort(), ['buildId', 'locale', 'name', 'pwaUrl', 'slug', 'websiteUrl']);
+  assert.deepEqual(Object.keys(config).sort(), ['backendEnabled', 'buildId', 'locale', 'name', 'pwaUrl', 'slug', 'websiteUrl']);
   const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url)));
   assert.ok(!pkg.dependencies.framework7);
   assert.equal(pkg.dependencies.imask, '7.6.1');

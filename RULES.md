@@ -1,5 +1,9 @@
 # Regras obrigatórias
 
+## Seleção obrigatória dos componentes
+
+Respeitar `PWA_ENABLED`, `ADMIN_ENABLED`, `WEBSITE_ENABLED` e `BACKEND_ENABLED` em todo o fluxo; cada campo ausente equivale a true para compatibilidade. Backend é Laravel/MySQL juntos; admin exige backend. Nunca gerar/exigir/instalar/publicar/verificar componentes desabilitados ou apagar/parar seus recursos automaticamente. Sem backend, PWA e website não devem consultar APIs, sessão ou diagnósticos Laravel. Esta seleção qualifica as diretrizes das interfaces abaixo; elas não tornam componentes desabilitados obrigatórios.
+
 ## Documentação oficial, stack e linguagem
 
 - **NÃO ADIVINHAR O FUNCIONAMENTO DA STACK.
@@ -76,7 +80,7 @@
 
 ## Admin e autenticação
 
-- Admin obrigatório em admin/, com Vue/shadcn-vue/Tailwind e build próprio.
+- Admin, quando habilitado, em admin/, com Vue/shadcn-vue/Tailwind e build próprio.
 - Proibido importar componentes/CSS/dependências de Framework7 no admin ou shadcn-vue/Tailwind na PWA.
 - Rotas/domínios separados; mesmo backend/banco.
 - Admin não registra manifest/service worker.

@@ -15,7 +15,8 @@ export function createProgress(output = process.stdout, errors = process.stderr)
     info(message) { clear(); output.write(`  ${message}\n`); spin(); },
     success({ pwa, admin, website, build }) {
       done();
-      output.write(`\nPreparação concluída\n\n  PWA       ${pwa}\n  Admin     ${admin}\n  Website   ${website}\n\n  Build PWA: ${build}\n\nCódigo de saída: 0\n`);
+      const urls = [['PWA', pwa], ['Admin', admin], ['Website', website]].filter(([, url]) => url).map(([name, url]) => `  ${name.padEnd(10)}${url}`).join('\n');
+      output.write(`\nPreparação concluída\n\n${urls}${build ? `\n\n  Build PWA: ${build}` : ''}\n\nCódigo de saída: 0\n`);
     },
     failure(message, code) {
       clear();

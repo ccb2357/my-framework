@@ -1,0 +1,22 @@
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+const config = JSON.parse(fs.readFileSync(new URL('../../.foundation.public.json', import.meta.url), 'utf8'));
+test.use({ serviceWorkers: 'allow' });
+test('standalone build installs its worker, makes no backend requests and reloads offline', async ({ page, context }) => {
+  test.skip(config.app.backendEnabled !== false, 'Requires a build with BACKEND_ENABLED=false.');
+  const backendRequests = [];
+  page.on('request', request => { if (/^\/(api|sanctum|up|status)(\/|$)/.test(new URL(request.url()).pathname)) backendRequests.push(request.url()); });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Hello', exact: true })).toBeVisible();
+  await expect(page.locator('a[href="/entrar/"]')).toHaveCount(0);
+  await expect(page.locator('a[href="/cadastro/"]')).toHaveCount(0);
+  expect(await page.evaluate(() => document.querySelector('link[rel="manifest"]')?.getAttribute('href'))).toBeTruthy();
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Hello', exact: true })).toBeVisible();
+  expect(backendRequests).toEqual([]);
+  await context.setOffline(false);
+});

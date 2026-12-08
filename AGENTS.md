@@ -6,6 +6,10 @@
 
 Esta regra abrange `INSTALACAO.md`, `instalacao.md`, `instalacao-my-framework.md` e qualquer nome equivalente do manual neste projeto. Vale para agentes, scripts, bootstrap, formatadores e automações. Pedidos de implementação, correção, atualização geral da documentação ou revisão do SDD não autorizam alterar o manual. Se uma mudança exigir ajuste nele, informe a necessidade e aguarde uma ordem expressa antes de editá-lo. Esta regra prevalece sobre qualquer orientação geral de atualização documental.
 
+## Seleção obrigatória dos componentes
+
+Respeitar `PWA_ENABLED`, `ADMIN_ENABLED`, `WEBSITE_ENABLED` e `BACKEND_ENABLED` em todo o fluxo; cada campo ausente equivale a true para compatibilidade. Backend é Laravel/MySQL juntos; admin exige backend. Nunca gerar/exigir/instalar/publicar/verificar componentes desabilitados ou apagar/parar seus recursos automaticamente. Sem backend, PWA e website não devem consultar APIs, sessão ou diagnósticos Laravel. Esta seleção qualifica as diretrizes das interfaces abaixo; elas não tornam componentes desabilitados obrigatórios.
+
 ## Objetivo e fontes
 
 Construir uma fundação reutilizável; o checkout de referência é my-framework. Ler [RULES.md](RULES.md), [MEMORY.md](MEMORY.md) e os documentos pertinentes em [docs/sdd/](docs/sdd/), antes de alterar código. O [README.md](README.md) contém o contrato da fundação.
@@ -106,7 +110,7 @@ Se houver divergência entre código e SDD, identifique os arquivos envolvidos e
 
 ## Admin
 
-- Admin obrigatório em admin/: Vue + shadcn-vue + Tailwind, JavaScript, componentes locais oficiais em src/components/ui e build/dependências próprios.
+- Admin, quando habilitado, em admin/: Vue + shadcn-vue + Tailwind, JavaScript, componentes locais oficiais em src/components/ui e build/dependências próprios.
 - NUNCA misturar Framework7 e shadcn-vue na mesma tela ou bundle.
 - Não importar CSS/componentes entre admin/ e pwa/.
 - Admin não tem manifest, worker, offline.

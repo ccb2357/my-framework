@@ -37,8 +37,8 @@ export default defineConfig({
     host: true, port: 5173, strictPort: true,
     fs: { allow: [root, shared] },
     watch: { usePolling: true, interval: 300 },
-    proxy: { '/api': backendProxy(), '/sanctum': backendProxy(), '/up': backendProxy() },
+    proxy: app.backendEnabled ? { '/api': backendProxy(), '/sanctum': backendProxy(), '/up': backendProxy() } : {},
   },
-  preview: { host: true, port: 4173, strictPort: true, proxy: { '/api': backendProxy(), '/sanctum': backendProxy(), '/up': backendProxy(), '/status': backendProxy() } },
+  preview: { host: true, port: 4173, strictPort: true, proxy: app.backendEnabled ? { '/api': backendProxy(), '/sanctum': backendProxy(), '/up': backendProxy(), '/status': backendProxy() } : {} },
   build: { target: 'es2022', outDir: 'dist', emptyOutDir: true, rolldownOptions: { input: appEntry } },
 });

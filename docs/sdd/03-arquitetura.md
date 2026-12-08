@@ -2,6 +2,18 @@
 
 My Framework reúne PWA, website e admin independentes, com Laravel/MySQL compartilhados e infraestrutura Docker externa ao repositório. Versões efetivas ficam nos manifests/lockfiles; instalação e comandos no [manual da raiz](../../instalacao-my-framework.md).
 
+## Planejamento por componentes
+
+`validate()` normaliza os quatro campos `*_ENABLED` (ausente = true) antes de validar os recursos específicos. Pelo menos uma interface é obrigatória; admin sem backend é rejeitado. Laravel e MySQL não possuem seletores separados. Configurações de componentes inativos não são exigidas nem derivam hosts publicados.
+
+O bootstrap descobre Compose/caminhos pelo PHP-FPM quando backend está ativo e pelo Nginx quando está inativo, preservando labels e mapeamento host↔contêiner. Geração e pré-validação consideram somente serviços, mounts, volumes, portas e sites habilitados. `siteApplied()` compara somente esses sites. Não altera automaticamente Compose/Nginx nem remove ou para recursos desabilitados.
+
+`lib/backend.mjs` concentra PHP/Composer, env, bancos, migrations e verificações Laravel; não é chamado sem backend. Nesse modo `lib/http.mjs`/`verify-static.mjs` verificam a PWA ou SSR por Node temporário, sem PHP ou conexão MySQL: build, cache, manifest/worker/offline/ícones e assets da PWA, ou HTML SSR; caminhos técnicos retornam 404 sem fallback SPA. HTTPS valida certificados e não segue redirecionamento. Erros descartam corpos e diagnósticos privados.
+
+Flags públicas `backendEnabled` entram por whitelist e no hash dos builds. PWA desabilita proxy/API, rotas e consultas de autenticação/diagnóstico. Website sem backend bloqueia rotas/bridges de conta e conteúdo, inclusive requisições diretas, e não consulta Laravel no SSR. O backend limita os contextos de host às interfaces habilitadas. CSS e componentes continuam separados.
+
+Seleção é registrada em `state.components`, fora da identidade de slug/pasta/volumes. `backendInitialized` preserva a proteção dos bancos após inicialização; a primeira ativação de um backend pode informar seus bancos. Desativação preserva a identidade anterior para impedir troca silenciosa ao reativar. Artefatos/estado antigo de um componente desabilitado podem permanecer no disco e não contam como verificação atual.
+
 ## Organização
 
 | Área | Responsabilidade |

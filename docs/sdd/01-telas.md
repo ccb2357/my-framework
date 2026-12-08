@@ -1,5 +1,7 @@
 # Telas
 
+Com `BACKEND_ENABLED=false`, a Hello da PWA oculta diagnóstico/acesso de cliente e não consulta sessão/API. Rotas de conta/recuperação não são registradas. Website sem backend oculta navegação de conta, conteúdo dinâmico e link para uma PWA desabilitada; rotas de conta e bridges Laravel retornam 404. Os demais contratos se aplicam às interfaces habilitadas com backend.
+
 A interface depende do domínio configurado: PWA, website e admin têm entradas, navegação, componentes e estilos próprios. As telas de autenticação podem ser reutilizadas no produto; as páginas Hello demonstram a base e podem ser substituídas.
 
 ## PWA

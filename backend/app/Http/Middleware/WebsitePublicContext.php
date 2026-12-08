@@ -9,6 +9,7 @@ class WebsitePublicContext
 {
     public function handle(Request $request, Closure $next)
     {
+        abort_unless(config('foundation.website_enabled', true), 403);
         $url = config('foundation.website_url');
         abort_unless(is_string($url) && $request->getHost() === parse_url($url, PHP_URL_HOST), 403);
         $origin = $request->headers->get('Origin');

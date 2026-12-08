@@ -1,3 +1,4 @@
+import { verifyWithoutBackend } from './http.mjs';
 import { progress } from './progress.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -7,10 +8,10 @@ import { hash } from './files.mjs';
 import { resolveBind } from './docker.mjs';
 import { setTimeout } from 'node:timers/promises';
 import { requireThat } from './errors.mjs';
-export function websiteBackendTarget(c) { return c.APP_ENV === 'production' ? c.websiteUrl : c.NGINX_INTERNAL_URL; }
+export function websiteBackendTarget(c) { if (!c.BACKEND_ENABLED) return ''; return c.APP_ENV === 'production' ? c.websiteUrl : c.NGINX_INTERNAL_URL; }
 export function websiteContext(c) { return { ...c, frontend: c.website, modulesVolume: c.websiteModulesVolume, websiteMode: true, nodeImage: 'node:22-bookworm-slim' }; }
 export async function websiteBuildId(c) {
-  const parts = [c.PROJECT_NAME, c.PROJECT_SLUG, c.APP_LOCALE, c.websiteUrl, c.appUrl, c.NGINX_INTERNAL_URL, c.WEBSITE_DEV_PORT, c.clientSessionCookie, c.APP_ENV, websiteBackendTarget(c)];
+  const parts = [c.PROJECT_NAME, c.PROJECT_SLUG, c.APP_LOCALE, c.websiteUrl, c.appUrl, c.NGINX_INTERNAL_URL, c.WEBSITE_DEV_PORT, c.clientSessionCookie, c.APP_ENV, websiteBackendTarget(c), c.BACKEND_ENABLED];
   async function collect(directory) {
     for (const item of (await fs.readdir(directory, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
       if (item.name.startsWith('.') || item.name === 'node_modules' || item.name === 'nuxt.cmd') continue;
@@ -50,6 +51,7 @@ export function websiteActivation(c, d) {
   };
 }
 async function websiteEvidence(c, d, buildId) {
+  if (!c.BACKEND_ENABLED) return verifyWithoutBackend(c, d, 'website', { buildId });
   const result = await docker(['exec', '-i', '--workdir', c.backend, d.php.Id, 'php', path.join(c.root, 'scripts/bootstrap/php/verify-website.php')], {
     input: JSON.stringify({ url: c.websiteUrl, target: c.NGINX_INTERNAL_URL, environment: c.APP_ENV, buildId }), label: 'HTTP website', allowFailure: true,
   });

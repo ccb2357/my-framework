@@ -6,12 +6,12 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { run } from '../lib/process.mjs';
 import { validate, parseCentral } from '../lib/config.mjs';
-import { nginxSnippet, websiteNginxSnippet } from '../lib/templates.mjs';
+import { nginxSnippet, websiteNginxSnippet, enabledSites } from '../lib/templates.mjs';
 const entry = fileURLToPath(new URL('../index.mjs', import.meta.url));
 const runtime = process.env.FOUNDATION_RUNTIME_PACKAGE || fileURLToPath(new URL('../executor/package.json', import.meta.url));
 const example = parseCentral(await fs.readFile(new URL('../../../.env.foundation.example', import.meta.url), 'utf8'));
 // Deterministic Engine/Compose simulation; never connects to or mutates a real Docker Engine.
-async function fixture({ mailProvider = 'smtp', pending = false, production = false, desktop = false, httpFailure = false, npmFailure = false, buildFailure = false, pwaFailure = false, frontendNode = '22.23.4', guideCrlf = false, adminBuildFailure = false, adminHttpFailure = false, missingAdmin = false, missingShared = false, websiteBuildFailure = false, websiteHttpFailure = false, missingWebsite = false, missingWebsiteShared = false, websiteActivationFailure = false, websiteStartupFailures = 0 } = {}) {
+async function fixture({ components = {}, staticHttpFailure = false, mailProvider = 'smtp', pending = false, production = false, desktop = false, httpFailure = false, npmFailure = false, buildFailure = false, pwaFailure = false, frontendNode = '22.23.4', guideCrlf = false, adminBuildFailure = false, adminHttpFailure = false, missingAdmin = false, missingShared = false, websiteBuildFailure = false, websiteHttpFailure = false, missingWebsite = false, missingWebsiteShared = false, websiteActivationFailure = false, websiteStartupFailures = 0 } = {}) {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'foundation flow with spaces-'));
   const projects = tmp + '/projects', root = projects + '/product-a';
   await fs.mkdir(root + '/backend', { recursive: true }); await fs.mkdir(root + '/pwa'); await fs.mkdir(root + '/admin'); await fs.mkdir(root + '/website'); await fs.mkdir(root + '/shared/forms', { recursive: true }); await fs.writeFile(root + '/shared/forms/rules.js', 'export const fixture = true;'); await fs.mkdir(projects + '/infra'); await fs.mkdir(tmp + '/bin');
@@ -24,7 +24,7 @@ async function fixture({ mailProvider = 'smtp', pending = false, production = fa
   await fs.writeFile(root + '/admin/package-lock.json', '{}');
   await fs.writeFile(root + '/website/package.json', JSON.stringify({ scripts: { dev: 'nuxt dev', build: 'nuxt build' } }));
   await fs.writeFile(root + '/website/package-lock.json', '{}');
-  const values = { ...example, ...(mailProvider === 'brevo' ? { MAIL_FROM_ADDRESS: 'sender@example.test', MAIL_FROM_NAME: 'Test' } : {}), MAIL_PROVIDER: mailProvider, BREVO_API_KEY: mailProvider === 'brevo' ? 'PRIVATE-BREVO-FLOW' : '', SMTP_HOST: '', WEBSITE_LOCAL_DOMAIN: '', PROJECT_SLUG: 'product-a', PWA_LOCAL_DOMAIN: 'product-a.localhost', DB_DATABASE: 'product_a', DB_TEST_DATABASE: 'product_a_test', CONTAINER_PROJECTS_ROOT: projects, APP_ENV: production ? 'production' : 'local', PWA_PRODUCTION_URL: production ? 'https://example.com' : '', DB_PASSWORD: 'fixture$special #password' };
+  const values = { ...example, ...(mailProvider === 'brevo' ? { MAIL_FROM_ADDRESS: 'sender@example.test', MAIL_FROM_NAME: 'Test' } : {}), MAIL_PROVIDER: mailProvider, BREVO_API_KEY: mailProvider === 'brevo' ? 'PRIVATE-BREVO-FLOW' : '', SMTP_HOST: '', WEBSITE_LOCAL_DOMAIN: '', PROJECT_SLUG: 'product-a', PWA_LOCAL_DOMAIN: 'product-a.localhost', DB_DATABASE: 'product_a', DB_TEST_DATABASE: 'product_a_test', CONTAINER_PROJECTS_ROOT: projects, APP_ENV: production ? 'production' : 'local', PWA_PRODUCTION_URL: production ? 'https://example.com' : '', DB_PASSWORD: 'fixture$special #password', ...components };
   await fs.writeFile(root + '/.env.foundation', Object.entries(values).map(([k, v]) => `${k}='${v}'`).join('\n'));
   const c = validate(values, root);
   const source = desktop ? '/run/desktop/mnt/host/c/var/www' : '/srv/apps';
@@ -42,7 +42,12 @@ async function fixture({ mailProvider = 'smtp', pending = false, production = fa
   config.volumes[c.websiteModulesVolume] = { name: c.websiteModulesVolume };
   if (!missingWebsite) config.services[c.websiteService] = { image: 'node:22-bookworm-slim', working_dir: '/app', command: ['node', 'scripts/start.mjs'], profiles: ['website'], environment: { NODE_ENV: 'production', NITRO_HOST: '0.0.0.0', NITRO_PORT: '3000' }, networks: { infra_network: {} }, volumes: [{ type: 'bind', source: '/srv/apps/product-a/website', target: '/app' }, { type: 'volume', source: c.websiteModulesVolume, target: '/app/node_modules' }] };
   if (!missingWebsite && !missingShared && !missingWebsiteShared) config.services[c.websiteService].volumes.push({ type: 'bind', source: '/srv/apps/product-a/shared', target: '/shared', read_only: true });
-  const data = { websiteActivationFailure, websiteStartupFailures, websiteActivations: 0, websiteLiveBuildId: '', websiteActivationInputs: [], websiteBuildFailure, websiteHttpFailure, websiteInstalls: 0, websiteBuilds: 0, websiteMarker: '', websiteBuildId: '', adminBuildFailure, adminHttpFailure, adminInstalls: 0, adminBuilds: 0, adminMarker: '', php, nginx, config, site: pending ? '' : nginxSnippet(c) + nginxSnippet(c, true) + websiteNginxSnippet(c), marker: '', installs: 0, syncs: 0, calls: [], httpFailure, npmMarker: '', npmInstalls: 0, npmFailure, builds: 0, buildFailure, pwaFailure, frontendNode };
+  const data = { websiteActivationFailure, websiteStartupFailures, websiteActivations: 0, websiteLiveBuildId: '', websiteActivationInputs: [], websiteBuildFailure, websiteHttpFailure, websiteInstalls: 0, websiteBuilds: 0, websiteMarker: '', websiteBuildId: '', adminBuildFailure, adminHttpFailure, adminInstalls: 0, adminBuilds: 0, adminMarker: '', php, nginx, config, site: pending ? '' : enabledSites(c).join('\n'), marker: '', installs: 0, syncs: 0, calls: [], httpFailure, npmMarker: '', npmInstalls: 0, npmFailure, builds: 0, buildFailure, pwaFailure, frontendNode };
+  if (!c.BACKEND_ENABLED) { data.php = null; delete data.config.services[c.PHP_SERVICE]; delete data.config.volumes[c.vendorVolume]; }
+  if (!c.PWA_ENABLED) { delete data.config.services[c.nodeService]; delete data.config.volumes[c.modulesVolume]; }
+  if (!c.ADMIN_ENABLED) { delete data.config.services[c.adminNodeService]; delete data.config.volumes[c.adminModulesVolume]; }
+  if (!c.WEBSITE_ENABLED) { delete data.config.services[c.websiteService]; delete data.config.volumes[c.websiteModulesVolume]; }
+  data.staticHttpFailure = staticHttpFailure; data.staticChecks = [];
   const dataFile = tmp + '/fake-engine.json'; await fs.writeFile(dataFile, JSON.stringify(data));
   const fake = `#!${process.execPath}
 import fs from 'node:fs';
@@ -52,12 +57,13 @@ if(a[0]==='version')out='"fixture"';
 else if(a[0]==='compose'&&a.includes('version'))out='2.40.3';
 else if(a[0]==='compose'&&a.includes('config'))out=JSON.stringify(data.config);
 else if(a[0]==='compose'&&a.includes('up')){data.websiteActivations++;data.websiteActivationInputs.push(JSON.parse(stdin()));if(data.websiteActivationFailure){process.exitCode=55;process.stderr.write('PRIVATE-ACTIVATION');}else data.websiteLiveBuildId=data.websiteBuildId;}
-else if(a[0]==='ps')out=a.some(x=>x.includes('service=php-fpm'))?'php-id':'php-id nginx-id';
+else if(a[0]==='ps')out=a.some(x=>x.includes('service=php-fpm'))?(data.php?'php-id':''):a.some(x=>x.includes('service=nginx'))?'nginx-id':(data.php?'php-id nginx-id':'nginx-id');
 else if(a[0]==='inspect')out=JSON.stringify(a.slice(1).map(x=>x==='php-id'?data.php:data.nginx));
 else if(a[0]==='run'){
  const website=a.some(x=>x.includes('_website_node_modules'));
  const admin=a.some(x=>x.includes('_admin_node_modules'));
- if(website){
+ if(a.includes('/checks/verify-static.mjs')){const input=JSON.parse(stdin());data.staticChecks.push(input);out=JSON.stringify({status:data.staticHttpFailure?'error':'ok',checks:{simulation:'ok'}});if(data.staticHttpFailure)process.exitCode=1;}
+ else if(website){
   if(a.includes('ci'))data.websiteInstalls++;
   else if(a.includes('build')){data.websiteBuilds++;if(data.websiteBuildFailure){process.exitCode=47;process.stderr.write('PRIVATE-WEBSITE-OUTPUT');}else data.websiteBuildId=JSON.parse(fs.readFileSync(process.env.WEBSITE_ROOT+'/.foundation.public.json')).buildId;}
   else if(a.includes('scripts/check-build.mjs')){if(data.websiteBuildId)out=JSON.stringify({buildId:data.websiteBuildId});else process.exitCode=1;}
@@ -328,4 +334,53 @@ test('fresh Brevo setup and reexecution keep mail credentials backend-only', asy
     assert.doesNotMatch(safe, /PRIVATE-BREVO-FLOW/);
     const data = await f.data(); assert.equal(data.installs, 1); assert.equal(data.syncs, 2);
   } finally { await f.cleanup(); }
+});
+
+test('PWA alone completes in production without PHP, databases, other interfaces or extra certificates', async () => {
+  const f = await fixture({ production: true, components: { PWA_ENABLED: 'true', ADMIN_ENABLED: 'false', WEBSITE_ENABLED: 'false', BACKEND_ENABLED: 'false', DB_HOST: '', DB_USERNAME: '', SMTP_HOST: '', ADMIN_PRODUCTION_URL: 'unused', WEBSITE_PRODUCTION_URL: 'unused' } });
+  try {
+    for (const name of ['backend', 'admin', 'website']) await fs.rm(f.root + '/' + name, { recursive: true, force: true });
+    const result = await f.invoke(); assert.equal(result.code, 0, result.stdout + result.stderr);
+    const data = await f.data();
+    assert.equal(data.installs, 0); assert.equal(data.syncs, 0); assert.equal(data.adminInstalls, 0); assert.equal(data.websiteInstalls, 0); assert.equal(data.websiteActivations, 0);
+    assert.equal(data.npmInstalls, 1); assert.equal(data.builds, 1); assert.equal(data.staticChecks.length, 1);
+    assert.equal(data.staticChecks[0].url, 'https://example.com');
+    assert.ok(!data.calls.some(a => a.includes('php') || a.includes('php-id') || a.includes('composer') || a.includes('artisan')));
+    const guide = await fs.readFile(f.root + '/.foundation-installation.md', 'utf8');
+    const sites = guide.slice(guide.indexOf('```nginx'), guide.indexOf('```', guide.indexOf('```nginx') + 8));
+    assert.doesNotMatch(sites, /fastcgi_pass|admin\.example|website\.example/);
+    for (const name of ['backend', 'admin', 'website']) await assert.rejects(fs.access(f.root + '/' + name));
+    const publicConfig = JSON.parse(await fs.readFile(f.root + '/pwa/.foundation.public.json', 'utf8'));
+    assert.equal(publicConfig.app.backendEnabled, false);
+    assert.doesNotMatch(result.stdout, /Admin\s+https|Website\s+https/);
+  } finally { await f.cleanup(); }
+});
+
+test('each supported selection runs only its enabled components and preserves disabled files', async () => {
+  for (const selection of [
+    { PWA_ENABLED: 'true', ADMIN_ENABLED: 'false', WEBSITE_ENABLED: 'false', BACKEND_ENABLED: 'true' },
+    { PWA_ENABLED: 'false', ADMIN_ENABLED: 'true', WEBSITE_ENABLED: 'false', BACKEND_ENABLED: 'true' },
+    { PWA_ENABLED: 'false', ADMIN_ENABLED: 'false', WEBSITE_ENABLED: 'true', BACKEND_ENABLED: 'true' },
+    { PWA_ENABLED: 'false', ADMIN_ENABLED: 'false', WEBSITE_ENABLED: 'true', BACKEND_ENABLED: 'false' },
+  ]) {
+    const f = await fixture({ components: selection });
+    try {
+      for (const directory of ['pwa', 'admin', 'website', 'backend']) await fs.writeFile(f.root + '/' + directory + '/.env', 'PRIVATE-PRESERVE');
+      const result = await f.invoke(); assert.equal(result.code, 0, result.stdout + result.stderr);
+      const data = await f.data();
+      assert.equal(data.installs, selection.BACKEND_ENABLED === 'true' ? 1 : 0);
+      assert.equal(data.npmInstalls, selection.PWA_ENABLED === 'true' ? 1 : 0);
+      assert.equal(data.adminInstalls, selection.ADMIN_ENABLED === 'true' ? 1 : 0);
+      assert.equal(data.websiteInstalls, selection.WEBSITE_ENABLED === 'true' ? 1 : 0);
+      for (const [flag, directory] of [['PWA', 'pwa'], ['ADMIN', 'admin'], ['WEBSITE', 'website'], ['BACKEND', 'backend']]) {
+        if (selection[flag + '_ENABLED'] === 'false') assert.equal(await fs.readFile(f.root + '/' + directory + '/.env', 'utf8'), 'PRIVATE-PRESERVE');
+      }
+    } finally { await f.cleanup(); }
+  }
+});
+
+test('HTTP failure in standalone PWA never reports success', async () => {
+  const f = await fixture({ staticHttpFailure: true, components: { PWA_ENABLED: 'true', ADMIN_ENABLED: 'false', WEBSITE_ENABLED: 'false', BACKEND_ENABLED: 'false' } });
+  try { const result = await f.invoke(); assert.equal(result.code, 1); assert.doesNotMatch(result.stdout, /Preparação concluída/); }
+  finally { await f.cleanup(); }
 });

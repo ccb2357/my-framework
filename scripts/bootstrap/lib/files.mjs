@@ -13,7 +13,12 @@ export async function writeAtomic(file, content, mode = 0o644) {
 export const hash = text => crypto.createHash('sha256').update(text).digest('hex');
 export function identity(c) { return { slug: c.PROJECT_SLUG, root: c.root, database: c.DB_DATABASE, testDatabase: c.DB_TEST_DATABASE, vendor: c.vendorVolume, modules: c.modulesVolume }; }
 export function checkIdentity(saved, c) {
-  if (saved?.identity) requireThat(JSON.stringify(saved.identity) === JSON.stringify(identity(c)), 'Identidade inicializada mudou (slug/pasta/bancos/volumes). Prepare um plano explícito de migração antes de continuar.');
+  if (saved?.identity) {
+    const next = identity(c);
+    const backendInitialized = saved.backendInitialized ?? (saved.components ? saved.components.backend : true);
+    if (!c.BACKEND_ENABLED || !backendInitialized) { next.database = saved.identity.database; next.testDatabase = saved.identity.testDatabase; }
+    requireThat(JSON.stringify(saved.identity) === JSON.stringify(next), 'Identidade inicializada mudou (slug/pasta/bancos/volumes). Prepare um plano explícito de migração antes de continuar.');
+  }
 }
 export function encodeEnv(value) {
   return '"' + String(value).replaceAll('\\', '\\\\').replaceAll('"', '\\"').replaceAll('$', '\\$') + '"';
@@ -33,12 +38,14 @@ export function appKey(existing) {
   return 'base64:' + crypto.randomBytes(32).toString('base64');
 }
 export async function synchronizeEnvs(c) {
+  if (!c.BACKEND_ENABLED) return;
   const common = {
-    APP_NAME: c.PROJECT_NAME, APP_ENV: c.APP_ENV, APP_DEBUG: c.APP_ENV === 'local' ? 'true' : 'false', APP_URL: c.appUrl,
+    APP_NAME: c.PROJECT_NAME, APP_ENV: c.APP_ENV, APP_DEBUG: c.APP_ENV === 'local' ? 'true' : 'false', APP_URL: c.backendUrl,
+    PWA_ENABLED: String(c.PWA_ENABLED), ADMIN_ENABLED: String(c.ADMIN_ENABLED), WEBSITE_ENABLED: String(c.WEBSITE_ENABLED),
     APP_LOCALE: c.APP_LOCALE, APP_FALLBACK_LOCALE: c.APP_LOCALE, APP_TIMEZONE: c.APP_TIMEZONE,
     DB_URL: 'null', DB_SOCKET: '', DB_CONNECTION: 'mysql', DB_HOST: c.DB_HOST, DB_PORT: c.DB_PORT, DB_DATABASE: c.DB_DATABASE, DB_USERNAME: c.DB_USERNAME, DB_PASSWORD: c.DB_PASSWORD,
     WEBSITE_URL: c.websiteUrl, CLIENT_SESSION_DOMAIN: c.CLIENT_SESSION_DOMAIN, CLIENT_SESSION_COOKIE: c.clientSessionCookie,
-    ADMIN_URL: c.adminUrl, ADMIN_STATEFUL_DOMAINS: c.APP_ENV === 'production' ? new URL(c.adminUrl).host : [new URL(c.adminUrl).host, 'localhost:' + c.ADMIN_DEV_PORT, '127.0.0.1:' + c.ADMIN_DEV_PORT, 'localhost:' + c.ADMIN_PREVIEW_PORT, '127.0.0.1:' + c.ADMIN_PREVIEW_PORT].join(','),
+    ADMIN_URL: c.adminUrl, ADMIN_STATEFUL_DOMAINS: !c.ADMIN_ENABLED ? '' : c.APP_ENV === 'production' ? new URL(c.adminUrl).host : [new URL(c.adminUrl).host, 'localhost:' + c.ADMIN_DEV_PORT, '127.0.0.1:' + c.ADMIN_DEV_PORT, 'localhost:' + c.ADMIN_PREVIEW_PORT, '127.0.0.1:' + c.ADMIN_PREVIEW_PORT].join(','),
     RECOVERY_ENABLED: c.mailEnabled ? 'true' : 'false',
     MAIL_MAILER: c.mailEnabled ? c.MAIL_PROVIDER : 'array', MAIL_URL: 'null',
     MAIL_HOST: c.MAIL_PROVIDER === 'smtp' ? c.SMTP_HOST : '',

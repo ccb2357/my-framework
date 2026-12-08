@@ -6,6 +6,7 @@ export default defineEventHandler(async event => {
   const url = getRequestURL(event);
   if (!paths.has(url.pathname)) return;
   const config = useRuntimeConfig(event).clientBackend;
+  if (config.backendEnabled === false) throw createError({ statusCode: 404, statusMessage: 'Não encontrado.' });
   setHeader(event, 'Cache-Control', 'no-store, private');
   try {
     return await proxyRequest(event, new URL(url.pathname, config.backendTarget).href, { fetch: backendFetch, headers: { host: config.backendHost }, fetchOptions: { redirect: 'error', signal: AbortSignal.timeout(15000) } });

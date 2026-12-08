@@ -383,3 +383,36 @@ test('provider switching removes inactive credentials, keeps keys and never publ
     await assert.rejects(fs.access(c.backend + '/.env.testing'), { code: 'ENOENT' });
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });
+
+test('component flags default to complete foundation, reject invalid combinations and ignore disabled configuration', () => {
+  const full = config();
+  assert.ok(full.PWA_ENABLED && full.ADMIN_ENABLED && full.WEBSITE_ENABLED && full.BACKEND_ENABLED);
+  for (const values of [{ PWA_ENABLED: '' }, { ADMIN_ENABLED: 'yes' }, { BACKEND_ENABLED: 'false' }, { PWA_ENABLED: 'false', ADMIN_ENABLED: 'false', WEBSITE_ENABLED: 'false' }]) assert.throws(() => config(values));
+  const standalone = config({ PWA_ENABLED: 'true', ADMIN_ENABLED: 'false', WEBSITE_ENABLED: 'false', BACKEND_ENABLED: 'false', APP_ENV: 'production', PWA_PRODUCTION_URL: 'https://www.sudoku.example.com', DB_HOST: '', DB_USERNAME: '', DB_DATABASE: 'unused invalid', DB_TEST_DATABASE: 'unused invalid', MAIL_PROVIDER: 'unused', ADMIN_DEV_PORT: 'invalid', WEBSITE_DEV_PORT: 'invalid', ADMIN_PRODUCTION_URL: 'invalid', WEBSITE_PRODUCTION_URL: 'invalid', CLIENT_SESSION_DOMAIN: 'invalid' });
+  assert.equal(standalone.appUrl, 'https://www.sudoku.example.com');
+  assert.equal(standalone.adminUrl, ''); assert.equal(standalone.websiteUrl, ''); assert.equal(standalone.stateful, '');
+  const site = nginxSnippet(standalone);
+  assert.doesNotMatch(site, /fastcgi|admin\.www|website\.www/);
+  assert.equal((site.match(/ssl_certificate /g) || []).length, 1);
+  assert.ok(siteApplied(site, standalone));
+  const snippet = composeSnippet(standalone, d);
+  assert.doesNotMatch(snippet, /php-fpm|_vendor|_admin_node_modules|_website_node_modules/);
+});
+
+test('selection changes preserve identity and never rewrite disabled private files or derived configurations', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'selected-preservation-'));
+  try {
+    const c = config({ PWA_ENABLED: 'true', ADMIN_ENABLED: 'false', WEBSITE_ENABLED: 'false', BACKEND_ENABLED: 'false', DB_DATABASE: 'ignored' }); c.backend = root + '/backend';
+    checkIdentity({ identity: identity(config()) }, c);
+    await synchronizeEnvs(c);
+    await assert.rejects(fs.access(c.backend));
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
+
+test('first backend activation can choose database names while an initialized backend keeps its identity', () => {
+  const saved = { identity: identity(config()), components: { backend: false }, backendInitialized: false };
+  const next = config({ DB_DATABASE: 'new_product', DB_TEST_DATABASE: 'new_product_test' });
+  assert.doesNotThrow(() => checkIdentity(saved, next));
+  assert.throws(() => checkIdentity({ ...saved, backendInitialized: true }, next));
+});

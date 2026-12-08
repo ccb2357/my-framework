@@ -4,7 +4,7 @@ Este documento define o contrato do ambiente. Comandos e trechos de instalação
 
 ## Requisitos
 
-Host com Docker/Compose e infraestrutura existente de Nginx, PHP-FPM/Composer e MySQL. PHP/Composer e Node/npm executam em contêineres; não instalar esses runtimes no Windows para usar a base.
+Host com Docker/Compose e Nginx; PHP-FPM/Composer e MySQL são necessários somente com backend habilitado. PHP/Composer e Node/npm executam em contêineres; não instalar esses runtimes no Windows para usar a base.
 
 | Componente | Contrato |
 | --- | --- |
@@ -42,9 +42,28 @@ Preencher somente `.env.foundation`, a partir do exemplo. O bootstrap gera os ar
 | `BREVO_API_KEY` | Chave privada, obrigatória somente com `MAIL_PROVIDER=brevo`. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SCHEME`, `SMTP_USER`, `SMTP_PASS` | Exigidos conforme o transporte SMTP; host vazio o desabilita. `SMTP_FROM_ADDRESS`/`SMTP_FROM_NAME` continuam aceitos como fallback legado em SMTP. |
 
-Os quatro campos de acesso da PWA exigem o prefixo `PWA_`; nomes antigos são rejeitados. Em local, os campos de produção podem ficar vazios. Em produção, a URL PWA é obrigatória; para topologia diferente das derivações, preencher as três URLs explicitamente, por exemplo website no domínio principal e PWA/admin em subdomínios.
+Os quatro campos de acesso da PWA exigem o prefixo `PWA_`; nomes antigos são rejeitados. Em local, os campos de produção podem ficar vazios. Em produção, a URL de cada interface habilitada é obrigatória (admin/website podem derivar da PWA habilitada); para topologia diferente das derivações, preencher as três URLs explicitamente, por exemplo website no domínio principal e PWA/admin em subdomínios.
 
 A emissão do certificado e a aplicação dos blocos Nginx são manuais. Nome da pasta do certificado não altera os hosts cobertos. Configuração pública usa whitelist; central completo, APP_KEY e credenciais nunca entram em bundle, manifest, API ou logs públicos.
+
+## Seleção dos componentes
+
+Os quatro campos `PWA_ENABLED`, `ADMIN_ENABLED`, `WEBSITE_ENABLED` e `BACKEND_ENABLED` aceitam somente `true` ou `false`. Cada campo ausente equivale a `true`, preservando instalações existentes. O exemplo mantém a fundação completa habilitada.
+
+Para uma PWA independente, como um jogo com dados locais:
+
+```env
+PWA_ENABLED=true
+ADMIN_ENABLED=false
+WEBSITE_ENABLED=false
+BACKEND_ENABLED=false
+```
+
+Laravel e MySQL são habilitados juntos por `BACKEND_ENABLED`; o admin exige backend. Ao menos uma interface deve estar habilitada. PWA e website podem operar com ou sem backend. Sem PWA, uma interface publicada em produção precisa de sua própria URL explícita.
+
+A seleção controla validação, descoberta da infraestrutura, geração de arquivos/Compose/Nginx, portas, dependências, migrations, builds, ativação e verificações HTTP. Somente hosts habilitados exigem DNS/HTTPS. Desabilitar preserva arquivos, configurações privadas, builds, bancos, volumes e contêineres existentes; não os apaga, não os para e não remove blocos Nginx automaticamente. Remoção de recursos antigos é uma decisão manual.
+
+Sem backend, a PWA publica arquivos estáticos com manifest/service worker e não oferece login, recuperação ou diagnóstico Laravel. O website mantém SSR/Formulário demonstrativo, sem conta/conteúdo dinâmico do Laravel. Dados locais de negócio pertencem ao produto. Com backend ativo, o comportamento das autenticações permanece o mesmo nas interfaces habilitadas.
 
 ## Arquivos por ambiente
 
@@ -91,7 +110,7 @@ No comando do executor, `source=..` é relativo ao **terminal**: executar dentro
 | Website dev | 5184 | 3000 | Nuxt/HMR em contêiner temporário. |
 | Website produção | Sem publicação de porta Node | 3000 na rede Docker | SSR permanente atrás do Nginx. |
 
-As cinco portas de desenvolvimento/prévia são válidas, distintas e disponíveis. Publicação de desenvolvimento fica em `127.0.0.1`; ADB encaminha a porta do host ao Android. Watchers Nuxt/Vite usam polling de 300 ms no website para detectar edições Windows/Docker Desktop. Reiniciar o dev ao alterar sua configuração. Acesso a arquivos fica restrito à aplicação e `shared/`, sem expor raiz/backend/central.
+As portas das interfaces habilitadas devem ser válidas, distintas e disponíveis. Publicação de desenvolvimento fica em `127.0.0.1`; ADB encaminha a porta do host ao Android. Watchers Nuxt/Vite usam polling de 300 ms no website para detectar edições Windows/Docker Desktop. Reiniciar o dev ao alterar sua configuração. Acesso a arquivos fica restrito à aplicação e `shared/`, sem expor raiz/backend/central.
 
 Produção serve `pwa/dist` e `admin/dist` pelo Nginx e website pelo SSR; não usar servidores dev para atender o público. Cada host encaminha rotas técnicas ao Laravel. Dotfiles/PHP arbitrário são bloqueados; HTML/manifest/worker exigem revalidação e assets com hash usam cache imutável. Website, sessão e conteúdo dinâmico seguem no-store.
 
@@ -101,23 +120,23 @@ DNS e certificados HTTPS devem funcionar para os três hosts. O Node SSR também
 
 Executar a imagem do bootstrap por `docker run --rm`, com bind dos projetos, socket Docker e rede existente. Não declarar serviço bootstrap no Compose nem criar outra pilha/dockerd interno. Reconstruir a imagem quando mudarem Dockerfile, dependências ou entrada incorporados nela; código do projeto é lido do bind.
 
-O fluxo valida central, identidade e infraestrutura; gera derivados; confere PHP/Composer; instala pelos lockfiles quando os marcadores/metadados efetivos exigirem; verifica conexão/plataforma; executa app:sync; compila e verifica as três interfaces via Nginx. Composer usa --no-dev em produção; npm inclui ferramentas de build. Chaves, dados e dependências inalteradas são preservados.
+O fluxo valida central, identidade e infraestrutura; gera derivados; confere PHP/Composer; instala pelos lockfiles quando os marcadores/metadados efetivos exigirem; verifica conexão/plataforma; executa app:sync; compila e verifica as interfaces habilitadas via Nginx. Etapas PHP/Composer/bancos/app:sync são executadas somente com backend ativo. Composer usa --no-dev em produção; npm inclui ferramentas de build. Chaves, dados e dependências inalteradas são preservados.
 
 A conta MySQL pode criar bancos ausentes somente se já possuir permissão. O executor confere tanto o principal quanto o testing; isso não autoriza executar testes na VPS de produção. Sem permissão de criação, a preparação retorna pendência para criação manual com a conta existente. Não executa fresh/reset/seeders nem administra usuários/grants.
 
-**Produção exige `--force`**, que autoriza migrations pendentes, sem liberar alterações arbitrárias de infraestrutura. `app:sync` limpa caches e aplica migrations com falhas propagadas. Permissões são tratadas no projeto; não substituir essa rotina por chown recursivo da infraestrutura compartilhada.
+**Backend em produção exige `--force`**, que autoriza migrations pendentes, sem liberar alterações arbitrárias de infraestrutura. `app:sync` limpa caches e aplica migrations com falhas propagadas. Permissões são tratadas no projeto; não substituir essa rotina por chown recursivo da infraestrutura compartilhada.
 
-O console agrupa infraestrutura e cinco etapas, com URLs, build e código de saída separados no resumo. Spinner aparece somente em terminal TTY; saída redirecionada e o comando Docker sem `-t` usam linhas estáticas. Não exibe porcentagem nem saída privada dos processos. Uma etapa só recebe `[OK]` após concluir; falhas e pendências mantêm os códigos 1 e 2.
+O console agrupa infraestrutura e as etapas habilitadas, com URLs, build e código de saída separados no resumo. Spinner aparece somente em terminal TTY; saída redirecionada e o comando Docker sem `-t` usam linhas estáticas. Não exibe porcentagem nem saída privada dos processos. Uma etapa só recebe `[OK]` após concluir; falhas e pendências mantêm os códigos 1 e 2.
 
 ### Ativação do website
 
 Após compilar, o bootstrap verifica a versão acessível e inicia/recria somente o serviço website declarado/validado, com `up --no-deps --no-build --force-recreate`. Não reinicia PHP-FPM, Nginx, MySQL ou serviços de outros projetos. Serviço já respondendo com o build esperado não é recriado.
 
-A verificação faz até 30 tentativas após ativar, com intervalo de 1s e timeout HTTP individual de 7s; isso não significa prazo total de 30s. Exige HTML SSR/buildId/no-store e JSON de `/_content` válido ou vazio, sem Set-Cookie. Falha de ativação/HTTP encerra com erro controlado. Runtime, builds e publicação estão detalhados na arquitetura; após build manual do Nuxt, repetir bootstrap para ativar/conferir a release.
+A verificação faz até 30 tentativas após ativar, com intervalo de 1s e timeout HTTP individual de 7s; isso não significa prazo total de 30s. Exige HTML SSR/buildId/no-store e, com backend ativo, JSON de `/_content` válido ou vazio, sem Set-Cookie. Sem backend, os bridges `/_content`/`/_session` devem retornar 404. Falha de ativação/HTTP encerra com erro controlado. Runtime, builds e publicação estão detalhados na arquitetura; após build manual do Nuxt, repetir bootstrap para ativar/conferir a release.
 
 | Saída | Significado |
 | --- | --- |
-| `0` | Contratos de backend, builds e HTTP conferidos. |
+| `0` | Contratos dos componentes habilitados, builds e HTTP conferidos. |
 | `1` | Falha de configuração, instalação, compilação, ativação ou verificação. |
 | `2` | Integração/recurso manual pendente. |
 

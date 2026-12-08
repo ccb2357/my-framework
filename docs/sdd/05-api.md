@@ -1,5 +1,8 @@
 # API e sessão
 
+Com `BACKEND_ENABLED=false`, nenhuma API Laravel é publicada pela configuração gerada. Nginx devolve 404 para `/api`, `/sanctum`, `/up` e `/status`; não encaminha ao PHP nem aplica fallback SPA nesses caminhos. Bridges Nuxt de conta/conteúdo também retornam 404. Os contratos abaixo se aplicam ao backend habilitado; interfaces desabilitadas não são admitidas pelos contextos de autenticação/conteúdo.
+
+
 O Laravel fornece diagnóstico, autenticação e conteúdo público demonstrativo. APIs de negócio pertencem ao produto. A base de autenticação é `/api/v1`; diagnóstico e bridges Nuxt também têm caminhos fora desse prefixo.
 
 ## Convenções e fronteiras

@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 export function publicApp(config) {
   const names = ['name', 'slug', 'locale', 'displayTimezone', 'appUrl', 'apiBase', 'themeColor', 'shortName', 'description', 'backgroundColor'];
   if (names.some(k => typeof config.app?.[k] !== 'string' || !config.app[k])) throw new Error('Configuração pública desatualizada. Execute o bootstrap para regenerá-la.');
-  return Object.fromEntries(names.map(k => [k, config.app[k]]));
+  if (config.app.backendEnabled !== undefined && typeof config.app.backendEnabled !== 'boolean') throw new Error('backendEnabled inválido.');
+  return { ...Object.fromEntries(names.map(k => [k, config.app[k]])), backendEnabled: config.app.backendEnabled !== false };
 }
 export function buildIdentity(root, app) {
   const hash = createHash('sha256').update(JSON.stringify(app));

@@ -1,4 +1,8 @@
 export default defineNuxtRouteMiddleware(async to => {
+  if (useRuntimeConfig().public.backendEnabled === false) {
+    if (['/entrar', '/cadastro', '/conta', '/esqueci-senha', '/redefinir-senha'].includes(to.path.replace(/\/$/, ''))) throw createError({ statusCode: 404, statusMessage: 'Não encontrado.' });
+    return;
+  }
   if (!to.meta.clientOnly && !to.meta.guestOnly) return;
   const { auth } = useClientSession();
   let user;

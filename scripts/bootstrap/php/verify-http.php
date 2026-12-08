@@ -69,7 +69,8 @@ try {
         }
         $local = ! $public && in_array(parse_url($origin, PHP_URL_HOST), ['localhost', '127.0.0.1'], true);
         preg_match_all('/Set-Cookie:[^\r\n]*;\s*domain=([^;\r\n]+)/i', $headers, $domains);
-        if (($local && count($domains[1]) !== 0) || (! $local && (count($domains[1]) !== 2 || array_filter($domains[1], fn ($domain) => ltrim(trim($domain), '.') !== $config['clientDomain'])))) {
+        $hostOnly = $local || empty($config['clientDomain']);
+        if (($hostOnly && count($domains[1]) !== 0) || (! $hostOnly && (count($domains[1]) !== 2 || array_filter($domains[1], fn ($domain) => ltrim(trim($domain), '.') !== $config['clientDomain'])))) {
             throw new RuntimeException('csrf-cookie-domain');
         }
     }

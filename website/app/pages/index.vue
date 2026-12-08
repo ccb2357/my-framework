@@ -10,8 +10,8 @@ useSeoMeta({ title: () => `Hello Website · ${config.name}`, description: 'Base 
     <p class="mb-3 text-sm font-medium text-muted-foreground">{{ config.name }}</p>
     <h1 id="hello-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">Hello Website</h1>
     <p class="mt-4 max-w-2xl leading-7 text-muted-foreground">Uma base para construir seu site institucional e sua loja.</p>
-    <div class="mt-7"><Button as="a" :href="config.pwaUrl"><SiteIcon class="size-4" />Abrir aplicativo</Button></div>
+    <div v-if="config.pwaUrl" class="mt-7"><Button as="a" :href="config.pwaUrl"><SiteIcon class="size-4" />Abrir aplicativo</Button></div>
   </section>
-  <DynamicContent />
+  <DynamicContent v-if="config.backendEnabled !== false" />
   <DemoForm />
 </template>

@@ -10,6 +10,12 @@ My Framework é uma base reutilizável para criar **websites, aplicativos PWA e 
 
 A interface é definida pelo endereço acessado. Framework7 e shadcn-vue não se misturam na mesma tela. Mensagens, máscaras e regras de formulários são compartilhadas em `shared/forms/`, sem compartilhar layouts ou CSS. Cada interface mantém suas próprias dependências.
 
+## Componentes opcionais
+
+PWA, admin, website e backend são selecionados por quatro campos `*_ENABLED` em `.env.foundation`; ausentes mantêm tudo habilitado. Laravel/MySQL formam um único componente. Admin exige backend; PWA e website podem ser independentes. Uma PWA estática não exige PHP, banco, admin, website ou seus domínios/certificados. A seleção não apaga nem para componentes existentes. Contrato completo em [04-ambiente.md](04-ambiente.md#seleção-dos-componentes).
+
+Os recursos de contas e conteúdo dinâmico abaixo se aplicam somente ao backend e às interfaces habilitadas.
+
 ## Contas e acesso
 
 PWA e website compartilham a conta e a sessão do cliente: cadastro público com acesso imediato, login/logout, recuperação de senha e área protegida. Não exigem confirmação de e-mail.
