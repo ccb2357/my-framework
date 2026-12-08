@@ -1,5 +1,11 @@
 # My Framework — instruções de trabalho
 
+## Regra prioritária — manual de instalação protegido
+
+**NUNCA, SOB HIPÓTESE ALGUMA, ALTERAR O MANUAL DE INSTALAÇÃO SEM ORDEM EXPRESSA DO USUÁRIO.**
+
+Esta regra abrange `INSTALACAO.md`, `instalacao.md`, `instalacao-my-framework.md` e qualquer nome equivalente do manual neste projeto. Vale para agentes, scripts, bootstrap, formatadores e automações. Pedidos de implementação, correção, atualização geral da documentação ou revisão do SDD não autorizam alterar o manual. Se uma mudança exigir ajuste nele, informe a necessidade e aguarde uma ordem expressa antes de editá-lo. Esta regra prevalece sobre qualquer orientação geral de atualização documental.
+
 ## Objetivo e fontes
 
 Construir uma fundação reutilizável; o checkout de referência é my-framework. Ler [RULES.md](RULES.md), [MEMORY.md](MEMORY.md) e os documentos pertinentes em [docs/sdd/](docs/sdd/), antes de alterar código. O [README.md](README.md) contém o contrato da fundação.
