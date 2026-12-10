@@ -5,11 +5,11 @@ import { draftStorage, cleanDraft } from '../../src/pwa/draft.js';
 import { technicalPath, shellPath } from '../../src/pwa/policy.js';
 function fixture(options = {}) {
   const win = new EventTarget(); win.document = new EventTarget(); win.document.visibilityState = 'visible'; win.matchMedia = () => ({ matches: false });
-  const state = {}, calls = []; let callbacks;
-  win.setInterval = () => 1; win.clearInterval = () => {}; win.location = { reload() { calls.push('reload'); } };
+  const state = {}, calls = [], timers = []; let callbacks;
+  win.setInterval = (callback, delay) => { timers.push({ callback, delay }); return 1; }; win.clearInterval = id => { calls.push(`clear:${id}`); }; win.location = { reload() { calls.push('reload'); } };
   const nav = { onLine: true, serviceWorker: {} };
   const pwa = createPwaManager({ window: win, navigator: nav, production: true, secure: true, state, register(value) { callbacks = value; calls.push('register'); return async () => calls.push('activate'); }, ...options });
-  pwa.start(); return { pwa, state, calls, win, callbacks: () => callbacks };
+  pwa.start(); return { pwa, state, calls, timers, nav, win, callbacks: () => callbacks };
 }
 test('development and insecure origins never register or prompt', () => {
   for (const options of [{ production: false }, { secure: false }]) { const f = fixture(options); assert.deepEqual(f.calls, []); f.pwa.destroy(); }
@@ -63,4 +63,50 @@ test('multiple cached-page draft guards coexist and authentication fields can bl
   assert.equal(f.calls.includes('activate'), false); assert.equal(saved, 1);
   releaseAccess(); await f.pwa.applyUpdate(); assert.equal(saved, 2); assert.equal(f.calls.includes('activate'), true);
   releaseHello(); f.pwa.destroy();
+});
+
+test('updates check on registration, visibility, focus and reconnection; five-minute polling requires visible and online', async () => {
+  const f = fixture(); let checks = 0;
+  f.callbacks().onRegisteredSW('/sw.js', { update: async () => { checks++; } });
+  await Promise.resolve();
+  assert.equal(checks, 1);
+  assert.equal(f.timers[0].delay, 5 * 60 * 1000);
+  f.timers[0].callback(); await Promise.resolve(); assert.equal(checks, 2);
+  f.win.document.visibilityState = 'hidden';
+  f.timers[0].callback(); await Promise.resolve(); assert.equal(checks, 2);
+  f.win.document.visibilityState = 'visible'; f.nav.onLine = false;
+  f.timers[0].callback(); await Promise.resolve(); assert.equal(checks, 2);
+  f.nav.onLine = true; f.win.dispatchEvent(new Event('online'));
+  await Promise.resolve(); assert.equal(checks, 3);
+  f.win.document.dispatchEvent(new Event('visibilitychange'));
+  await Promise.resolve(); assert.equal(checks, 4);
+  f.win.dispatchEvent(new Event('focus'));
+  await Promise.resolve(); assert.equal(checks, 5);
+  await f.pwa.checkUpdate(); assert.equal(checks, 6);
+  f.pwa.destroy();
+  f.win.dispatchEvent(new Event('focus')); f.win.document.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(checks, 6); assert.ok(f.calls.includes('clear:1'));
+});
+test('checks do not overlap or interrupt an installing worker; failure permits the next attempt', async () => {
+  const f = fixture(); let complete, checks = 0;
+  const registration = { installing: {}, update() { checks++; return new Promise(resolve => { complete = resolve; }); } };
+  f.callbacks().onRegisteredSW('/sw.js', registration);
+  assert.equal(checks, 0); registration.installing = null;
+  const pending = f.pwa.checkUpdate(); await f.pwa.checkUpdate();
+  assert.equal(checks, 1); complete(); await pending;
+  registration.update = async () => { throw Error('offline'); };
+  await f.pwa.checkUpdate(); assert.match(f.state.message, /conferir novas versões/);
+  registration.update = async () => { checks++; };
+  await f.pwa.checkUpdate(); assert.equal(checks, 2); f.pwa.destroy();
+});
+test('Later never activates or discards the pending version; periodic checks do not reopen the notice', async () => {
+  const f = fixture();
+  f.callbacks().onRegisteredSW('/sw.js', { update: async () => {} }); await Promise.resolve();
+  f.callbacks().onNeedRefresh(); assert.equal(f.state.updateDismissed, false);
+  f.pwa.dismissUpdate(); assert.equal(f.state.updateDismissed, true); assert.equal(f.state.needRefresh, true);
+  f.timers[0].callback(); await Promise.resolve(); f.callbacks().onNeedRefresh();
+  assert.equal(f.state.updateDismissed, true); assert.deepEqual(f.calls, ['register']);
+  f.win.dispatchEvent(new Event('focus')); assert.equal(f.state.updateDismissed, false);
+  f.pwa.dismissUpdate(); f.pwa.showUpdate(); assert.equal(f.state.updateDismissed, false);
+  await f.pwa.applyUpdate(); assert.deepEqual(f.calls, ['register', 'activate']); f.pwa.destroy();
 });

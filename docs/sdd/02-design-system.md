@@ -41,6 +41,8 @@ Temas e redução de movimento seguem Framework7/preferências do navegador. `pw
 - FAB oficial usa `aria-expanded`/`aria-controls`; ações fechadas ficam `inert` e fora da tabulação. Espaço aciona; Escape fecha e devolve o foco.
 - Diálogos/sheets têm identificação, fechamento e foco. Feedback usa notification/toast oficiais. Descartar instâncias e listeners ao remover páginas.
 
+Aviso de atualização: `pwa/src/components/PwaUpdateNotice.vue` usa Block e Button oficiais, tokens existentes e `app-content`/`app-actions`. Fica acima da View, em fluxo normal, sem backdrop, captura de foco ou fechamento automático. Texto com `role=status`/`aria-live=polite`; ações Atualizar agora (principal) e Depois (secundária), com loading/disabled e foco visível. Mensagens de falha permanecem no aviso. Não abrir confirmação adicional.
+
 Formulários de acesso: ListInput/Button Framework7 e adaptador `pwa/src/forms/auth.js`. Erros aparecem junto aos campos; foco vai para o primeiro inválido.
 
 ## Admin

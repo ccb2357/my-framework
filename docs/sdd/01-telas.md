@@ -31,7 +31,9 @@ Nome e identidade vêm da configuração central. A Hello reúne os seguintes re
 | Formulário | E-mail/celular obrigatórios, máscara brasileira e erros acessíveis; sem envio ou gravação. |
 | Transições | `f7-cover-v`, `f7-dive`, `f7-fade` e `f7-parallax`. |
 
-`PwaStatus.vue` mostra conexão, versão, instalação/menu e atualização. Vite dev não registra service worker nem oferece instalação. No build, atualizar exige confirmação; campos da Hello são preservados por aba. Formulário alterado bloqueia recarga por outra aba, e falha de armazenamento mantém a página. Novos formulários integram a proteção de rascunho descrita na [arquitetura](03-arquitetura.md). Dados de autenticação e tokens não entram nesse rascunho; campos preenchidos ou recuperação pendente bloqueiam a atualização da PWA.
+`PwaStatus.vue` mostra conexão, versão, instalação/menu e verificação manual. No build, `PwaUpdateNotice.vue` aparece em todas as telas com Nova versão disponível, Atualizar agora e Depois, sem modal nem expiração automática; ocupa espaço acima da navegação, sem cobrir controles. Atualizar agora confirma uma única vez. Depois oculta o aviso nesta aba até voltar ao aplicativo, recuperar conexão ou clicar Ver atualização na Hello. Verifica ao abrir/retomar/conectar e a cada 5 minutos com a página visível e online. O aviso só aparece depois de baixar/preparar a nova versão; não há prazo garantido em segundos. Vite dev não registra service worker nem oferece instalação.
+
+Campos da Hello são preservados por aba. Formulário alterado bloqueia recarga por outra aba; falha ao preservar campos mantém a página e exibe mensagem no aviso. Novos formulários integram a proteção de rascunho descrita na [arquitetura](03-arquitetura.md). Dados de autenticação e tokens não entram nesse rascunho; campos preenchidos ou recuperação pendente bloqueiam a atualização da PWA.
 
 ## Website
 

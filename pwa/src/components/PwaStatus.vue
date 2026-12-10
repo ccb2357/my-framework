@@ -14,14 +14,12 @@
     </div>
     <div class="app-actions">
       <f7-button v-if="state.installReady && !state.installed" type="button" fill preloader :loading="state.busy" :disabled="state.busy" :aria-disabled="state.busy" :tabindex="state.busy ? -1 : 0" @click="pwa.install">Instalar aplicativo</f7-button>
-      <f7-button v-if="state.needRefresh" type="button" fill preloader :loading="state.busy" :disabled="state.busy" :aria-disabled="state.busy" :tabindex="state.busy ? -1 : 0" @click="update">Atualizar aplicativo</f7-button>
+      <f7-button v-if="state.needRefresh && state.updateDismissed" type="button" outline @click="pwa.showUpdate">Ver atualização</f7-button>
       <f7-button v-if="state.mode === 'ready'" type="button" outline @click="pwa.checkUpdate">Verificar atualização</f7-button>
     </div>
     <p class="app-note">Versão {{ buildId }}. Offline não confirma banco, login ou envio de dados.</p>
   </f7-block>
 </template>
 <script setup>
-import { f7 } from 'framework7-vue';
 import { pwa, pwaState as state, buildId } from '../pwa/index.js';
-function update() { f7.dialog.confirm('Atualizar agora? Campos de demonstração preenchidos serão preservados nesta aba.', 'Atualizar aplicativo', () => pwa.applyUpdate()); }
 </script>

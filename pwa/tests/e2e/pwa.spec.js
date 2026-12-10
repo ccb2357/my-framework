@@ -39,19 +39,22 @@ test('atualização de worker real respeita confirmação e preserva duas abas',
     // Change only the generated worker for the test; source and user data are untouched.
     await fs.writeFile(file, original + '\n// e2e worker revision ' + Date.now() + '\n');
     await page.getByRole('button', { name: 'Verificar atualização' }).click();
-    await expect(page.getByRole('button', { name: 'Atualizar aplicativo' })).toBeVisible();
-    await page.getByRole('button', { name: 'Atualizar aplicativo' }).click();
+    await expect(page.getByRole('button', { name: 'Atualizar agora' })).toBeVisible();
+    await page.getByRole('button', { name: 'Depois', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Atualizar agora' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Ver atualização', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Atualizar agora' })).toBeVisible();
+    await expect(page.locator('.dialog.modal-in')).toHaveCount(0);
     const firstReload = page.waitForEvent('framenavigated', frame => frame === page.mainFrame());
-    await page.locator('.dialog.modal-in .dialog-button').last().click();
+    await page.getByRole('button', { name: 'Atualizar agora' }).click();
     await firstReload;
     await expect(page.locator('#demo-email')).toHaveValue('aba-a@example.test');
     await expect(second.locator('#demo-email')).toHaveValue('aba-b@example.test');
-    await expect(second.getByText('Nova versão ativa. Seus campos continuam nesta aba; atualize quando estiver pronto.', { exact: true })).toBeVisible();
+    await expect(second.getByRole('region', { name: 'Atualização do aplicativo' }).getByText('Nova versão ativa. Seus campos continuam nesta aba; atualize quando estiver pronto.', { exact: true })).toBeVisible();
     expect(secondNavigations).toBe(0);
-    await expect(second.getByRole('button', { name: 'Atualizar aplicativo' })).toBeVisible();
-    await second.getByRole('button', { name: 'Atualizar aplicativo' }).click();
+    await expect(second.getByRole('button', { name: 'Atualizar agora' })).toBeVisible();
     const secondReload = second.waitForEvent('framenavigated', frame => frame === second.mainFrame());
-    await second.locator('.dialog.modal-in .dialog-button').last().click();
+    await second.getByRole('button', { name: 'Atualizar agora' }).click();
     await secondReload;
     await expect(second.locator('#demo-email')).toHaveValue('aba-b@example.test');
   } finally { await fs.writeFile(file, original); }

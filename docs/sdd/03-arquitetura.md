@@ -133,7 +133,11 @@ SSR lê o estado atual a cada requisição; uma aba aberta consulta por botão, 
 
 Fonte única `pwa/src/sw.js`, Workbox injectManifest e registro `virtual:pwa-register` em modo prompt, desativado no Vite dev. Precache somente público; API/sessão/CSRF/status nunca recebem cache ou fallback HTML. Shell offline para rotas conhecidas; outras navegações públicas recebem offline.html. Cache isolado por origem/escopo.
 
-`pwa/src/pwa/manager.js` controla instalação, conexão e atualização. Novos formulários integram `draftGuard`: aba alterada não recarrega por ativação externa. Confirmação salva campos conhecidos da Hello em sessionStorage por projeto/aba por até 24h; falha de armazenamento mantém a aba.
+`pwa/src/pwa/manager.js` controla instalação, conexão e atualização. Confere o worker após registrar, ao recuperar foco/visibilidade/conexão e pelo botão manual. O intervalo é de 5 minutos, somente com a página visível e online; verificações simultâneas ou durante instalação do worker são ignoradas. Não há entrega instantânea pelo servidor nem verificação com o aplicativo fechado; temporizadores dependem da execução pelo navegador.
+
+Quando o worker termina de instalar a nova versão, `PwaUpdateNotice.vue`, montado em `App.vue`, oferece um aviso global não modal com Atualizar agora e Depois, sem fechamento por tempo. Atualizar agora é a confirmação única e solicita ativação/reload. Depois oculta apenas o aviso nesta aba, mantendo a versão pendente; verificações periódicas não o reabrem. Voltar ao aplicativo, recuperar conexão ou usar Ver atualização na Hello reapresenta o aviso. Nada é persistido para adiar a atualização.
+
+Novos formulários integram `draftGuard`: aba alterada não recarrega por ativação externa. A ação explícita salva campos conhecidos da Hello em sessionStorage por projeto/aba por até 24h; falha de armazenamento ou formulário de acesso/recuperação pendente mantém a aba e informa o bloqueio. Nenhuma senha/token é salva. Abas sem alterações podem recarregar quando outra aba ativa o novo worker.
 
 PWA usa staging validado por `check-pwa.mjs`; publicação coloca assets antes do HTML/worker e conserva assets anteriores. Admin também valida staging antes de publicar. Falha de compilação não substitui entradas; falha de I/O exige correção/reexecução.
 

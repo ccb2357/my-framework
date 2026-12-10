@@ -39,6 +39,8 @@ Base reutilizável para criar **websites, aplicativos PWA e painéis administrat
 
 ## Recursos
 
+- **Atualizações da PWA:** verifica ao abrir/retomar/conectar e a cada 5 minutos enquanto visível e online. Aviso global com **Atualizar agora** e **Depois**, sem modal adicional e com proteção dos formulários.
+
 - **Website independente:** Nuxt SSR em `website/`, Tailwind/shadcn-vue e Lucide próprios; serviço Node permanente, sem PWA. Hello pública, formulários, cadastro/login/logout, recuperação e Minha conta; sem regras de loja.
 - **Conteúdo dinâmico:** exemplo público Laravel/MySQL renderizado em SSR, atualizado na consulta seguinte sem build, com estados de carregamento/erro e sem cache de sessão.
 - **Admin independente:** Vue/shadcn-vue/Tailwind em `admin/`, subdomínio e build próprios; sem misturar componentes ou estilos com a PWA.

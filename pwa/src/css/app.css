@@ -1,4 +1,27 @@
 /* Layout only; Framework7 owns the controls, semantic colors and states. */
+#framework7-root {
+  display: flex;
+  flex-direction: column;
+}
+
+#framework7-root > .view {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+.pwa-update-notice.block {
+  flex-shrink: 0;
+  margin: 0;
+  padding-top: calc(var(--app-space-2) + var(--f7-safe-area-top));
+  padding-bottom: var(--app-space-3);
+}
+
+.pwa-update-notice :is(a[href], button):focus-visible {
+  outline: var(--app-focus-width) solid var(--app-focus-color, Highlight);
+  outline-offset: var(--app-focus-offset);
+}
+
 .page[data-name="hello"] .page-content {
   padding-bottom: calc(var(--f7-fab-size) + var(--f7-fab-margin) + var(--app-space-4) + var(--f7-safe-area-bottom));
 }
