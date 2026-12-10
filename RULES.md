@@ -16,6 +16,12 @@ Respeitar `PWA_ENABLED`, `ADMIN_ENABLED`, `WEBSITE_ENABLED` e `BACKEND_ENABLED` 
 - Não adicionar React ou TypeScript.
 - O roteador Framework7 pertence somente à PWA.
 
+## Nomes dos componentes Vue
+
+- **PWA, website e admin:** os arquivos de componentes Vue devem usar **PascalCase**, com cada palavra iniciando em maiúscula, sem espaços, hífens ou underscores. Exemplos: `BackendStatus.vue`, `PwaUpdateNotice.vue`, `ProductCard.vue` e `AdminHeader.vue`.
+- Siglas são tratadas como palavras: usar `PwaStatus.vue`, não `PWAStatus.vue`.
+- Páginas de rota preservam as convenções do respectivo roteador, como `index.vue` no Nuxt. Essa exceção não se aplica aos componentes reutilizáveis.
+
 ## Infraestrutura compartilhada
 
 - Docker executa PHP/Composer e Node/npm.
