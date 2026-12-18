@@ -5,7 +5,7 @@ import Framework7 from 'framework7/lite-bundle';
 import Framework7Vue, { f7Page, f7Navbar, f7Block, f7List, f7ListInput, f7Button, f7Link } from 'framework7-vue';
 vi.mock('../../src/pwa/index.js', () => ({ pwa: { draftGuard: vi.fn(() => () => {}) } }));
 vi.mock('../../src/services/session.js', () => ({ clientAuth: { register: vi.fn(), login: vi.fn() } }));
-import Access from '../../src/pages/access.vue';
+import Access from '../../src/pages/Access.vue';
 import { clientAuth } from '../../src/services/session.js';
 import { messages } from '@shared/forms/rules.js';
 test('empty registration displays all validation messages when the real Framework7 submit button is clicked', async () => {

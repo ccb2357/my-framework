@@ -6,9 +6,9 @@ import Framework7 from 'framework7/lite-bundle';
 import Framework7Vue from 'framework7-vue';
 import { f7Page, f7Navbar, f7Block, f7List, f7ListInput, f7Button, f7Link } from 'framework7-vue';
 vi.mock('../../src/pwa/index.js', () => ({ pwa: { draftGuard: () => () => {} } }));
-import Access from '../../src/pages/access.vue';
+import Access from '../../src/pages/Access.vue';
 import ClientAccess from '../../src/components/ClientAccess.vue';
-import Account from '../../src/pages/account.vue';
+import Account from '../../src/pages/Account.vue';
 import { clientState } from '../../src/services/session.js';
 test('official Framework7 fields render distinct login/register IDs and password autocomplete without email verification', async () => {
   Framework7.use(Framework7Vue);

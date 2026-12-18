@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ name: 'index', path: '/' });
 import { Button } from '~/components/ui/button';
 const config = useRuntimeConfig().public;
 useHead({ meta: [{ name: 'website-build', content: config.buildId }] });

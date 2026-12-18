@@ -60,3 +60,6 @@ website/node_modules/
 /.foundation-installation.md
 /pwa/vite.cmd
 /admin/vite.cmd
+
+# Cache local do Graphify
+/graphify-out/cache/

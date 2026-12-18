@@ -45,6 +45,9 @@ test('production server renders Hello, styles and icons without JavaScript and h
     assert.equal(response.status, 200);
     assert.match(response.headers.get('cache-control'), /no-store/);
     const html = await response.text();
+    assert.match(html, /<header\b/);
+    assert.match(html, /<main[^>]*id="conteudo"/);
+    assert.ok(html.includes('Ir para o conteúdo'));
     assert.match(html, /<h1[^>]*>Hello Website<\/h1>/);
     assert.ok(html.includes('website-demo-email'));
     assert.ok(html.includes('website-demo-phone'));
@@ -93,7 +96,7 @@ test('production server renders Hello, styles and icons without JavaScript and h
     const asset = await fetch(new URL(css[1], `http://127.0.0.1:${port}`));
     assert.equal(asset.status, 200);
     assert.match(await asset.text(), /bg-background/);
-    for (const route of ['/nao-existe', '/sw.js', '/manifest.webmanifest', '/.env.foundation']) assert.equal((await fetch(`http://127.0.0.1:${port}${route}`)).status, 404);
+    for (const route of ['/nao-existe', '/Index', '/EsqueciSenha', '/RedefinirSenha', '/sw.js', '/manifest.webmanifest', '/.env.foundation']) assert.equal((await fetch(`http://127.0.0.1:${port}${route}`)).status, 404, route);
   } finally {
     child.kill('SIGTERM');
     await new Promise(resolve => child.once('exit', resolve));
@@ -114,7 +117,7 @@ test('public configuration ignores unknown fields and website owns its dependenc
 test('a compilation failure preserves the published release pointer', async () => {
   const { spawnSync } = await import('node:child_process');
   const pointer = new URL('../.foundation-build.json', import.meta.url);
-  const broken = new URL('../app/pages/__build_failure_test__.vue', import.meta.url);
+  const broken = new URL('../app/pages/BuildFailureTest.vue', import.meta.url);
   const before = fs.readFileSync(pointer, 'utf8');
   fs.writeFileSync(broken, '<script setup>const invalid = ;</script><template><p>invalid</p></template>', { flag: 'wx' });
   try {

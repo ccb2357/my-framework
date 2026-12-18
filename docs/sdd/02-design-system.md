@@ -16,7 +16,7 @@ Contratos de autenticação, sessão, recuperação e validação no servidor pe
 
 ## PWA
 
-Usar a aparência nativa e os controles oficiais do Framework7 Vue diretamente, sem biblioteca de estilos adicional ou wrappers equivalentes. Referência de composição: `pwa/src/pages/hello.vue`.
+Usar a aparência nativa e os controles oficiais do Framework7 Vue diretamente, sem biblioteca de estilos adicional ou wrappers equivalentes. Referência de composição: `pwa/src/pages/Hello.vue`.
 
 ### Estilos e layout
 
@@ -57,7 +57,7 @@ Referências: `admin/src/pages/Login.vue`, `admin/src/pages/HelloDashboard.vue` 
 
 Nuxt com Tailwind e shadcn-vue JavaScript. Estilos/tokens em `website/app/assets/css/main.css`, registrado no array `css` de `website/nuxt.config.js`. Componentes locais em `website/app/components/ui/`. Descoberta automática considera apenas `.vue`; `index.js` fornece exports explícitos.
 
-Referências: `website/app/pages/index.vue`, `website/app/layouts/default.vue` e `website/app/components/DemoForm.vue`. Layout responsivo simples, link de salto, HTML semântico e foco visível em links/botões. Lucide renderiza SVG no servidor e cliente sem modificar o DOM gerenciado pelo Vue.
+Referências: `website/app/pages/Index.vue`, `website/app/layouts/Default.vue` e `website/app/components/DemoForm.vue`. Layout responsivo simples, link de salto, HTML semântico e foco visível em links/botões. Lucide renderiza SVG no servidor e cliente sem modificar o DOM gerenciado pelo Vue.
 
 Formulários usam Input/Label/Button locais, card de largura limitada, links Nuxt, erro associado ao campo e confirmação por status. Adaptador de acesso em `website/app/forms/auth.js`; bibliotecas DOM inicializam após `onMounted`. Campos SSR permanecem desabilitados até concluir a inicialização; desmontagem durante carregamento cancela a integração.
 

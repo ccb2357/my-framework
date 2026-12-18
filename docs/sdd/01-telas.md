@@ -10,11 +10,11 @@ Framework7 Vue em `pwa/`.
 
 | Rota | Arquivo em `pwa/src/pages/` | Finalidade |
 | --- | --- | --- |
-| `/` | `hello.vue` | Hello pública, componentes, formulário, diagnóstico e acesso à conta. |
-| `/entrar/`, `/cadastro/` | `access.vue` | Login e cadastro de clientes. |
-| `/conta/` | `account.vue` | Nome/e-mail e Sair; exige sessão verificada. |
-| `/esqueci-senha/`, `/redefinir-senha/` | `recovery.vue` | Solicitar recuperação e definir nova senha. |
-| `/transition/cover-v/`, `/transition/dive/`, `/transition/fade/`, `/transition/parallax/` | `transition.vue` | Transições oficiais com retorno preservando o estado da Hello. |
+| `/` | `Hello.vue` | Hello pública, componentes, formulário, diagnóstico e acesso à conta. |
+| `/entrar/`, `/cadastro/` | `Access.vue` | Login e cadastro de clientes. |
+| `/conta/` | `Account.vue` | Nome/e-mail e Sair; exige sessão verificada. |
+| `/esqueci-senha/`, `/redefinir-senha/` | `Recovery.vue` | Solicitar recuperação e definir nova senha. |
+| `/transition/cover-v/`, `/transition/dive/`, `/transition/fade/`, `/transition/parallax/` | `Transition.vue` | Transições oficiais com retorno preservando o estado da Hello. |
 
 ### Hello demonstrativa
 
@@ -37,14 +37,14 @@ Campos da Hello são preservados por aba. Formulário alterado bloqueia recarga 
 
 ## Website
 
-Nuxt SSR em `website/`, com Tailwind/shadcn-vue e Lucide próprios. Não oferece instalação ou offline PWA. Layout em `website/app/layouts/default.vue`; rotas desconhecidas retornam 404.
+Nuxt SSR em `website/`, com Tailwind/shadcn-vue e Lucide próprios. Não oferece instalação ou offline PWA. Layout em `website/app/layouts/Default.vue`; rotas desconhecidas retornam 404.
 
 | Rota | Arquivo em `website/app/pages/` | Finalidade |
 | --- | --- | --- |
-| `/` | `index.vue` | Hello pública SSR, conteúdo dinâmico, formulário e link para a PWA. |
-| `/entrar/`, `/cadastro/` | `entrar.vue`, `cadastro.vue` | Login e cadastro da mesma conta de cliente da PWA. |
-| `/conta/` | `conta.vue` | Minha conta; visitante é redirecionado antes de receber HTML privado. |
-| `/esqueci-senha/`, `/redefinir-senha/` | `esqueci-senha.vue`, `redefinir-senha.vue` | Recuperação de senha do cliente. |
+| `/` | `Index.vue` | Hello pública SSR, conteúdo dinâmico, formulário e link para a PWA. |
+| `/entrar/`, `/cadastro/` | `Entrar.vue`, `Cadastro.vue` | Login e cadastro da mesma conta de cliente da PWA. |
+| `/conta/` | `Conta.vue` | Minha conta; visitante é redirecionado antes de receber HTML privado. |
+| `/esqueci-senha/`, `/redefinir-senha/` | `EsqueciSenha.vue`, `RedefinirSenha.vue` | Recuperação de senha do cliente. |
 
 ### Hello demonstrativa
 

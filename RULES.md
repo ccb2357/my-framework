@@ -16,11 +16,11 @@ Respeitar `PWA_ENABLED`, `ADMIN_ENABLED`, `WEBSITE_ENABLED` e `BACKEND_ENABLED` 
 - Não adicionar React ou TypeScript.
 - O roteador Framework7 pertence somente à PWA.
 
-## Nomes dos componentes Vue
+## Nomes dos arquivos Vue
 
-- **PWA, website e admin:** os arquivos de componentes Vue devem usar **PascalCase**, com cada palavra iniciando em maiúscula, sem espaços, hífens ou underscores. Exemplos: `BackendStatus.vue`, `PwaUpdateNotice.vue`, `ProductCard.vue` e `AdminHeader.vue`.
+- **Todos os arquivos `.vue` da PWA, website e admin devem obrigatoriamente usar PascalCase**, incluindo componentes, páginas, layouts e entradas da aplicação, sem exceções. Cada palavra inicia em maiúscula, sem espaços, hífens ou underscores. Exemplos: `BackendStatus.vue`, `PwaUpdateNotice.vue`, `EsqueciSenha.vue`, `App.vue` e `Default.vue`.
 - Siglas são tratadas como palavras: usar `PwaStatus.vue`, não `PWAStatus.vue`.
-- Páginas de rota preservam as convenções do respectivo roteador, como `index.vue` no Nuxt. Essa exceção não se aplica aos componentes reutilizáveis.
+- Preservar os endereços públicos ao renomear arquivos: ajustar imports, testes e o mapeamento do roteador. Nomes especiais de roteadores não autorizam exceções; no Nuxt, configurar a entrada e os caminhos das páginas explicitamente quando necessário.
 
 ## Infraestrutura compartilhada
 

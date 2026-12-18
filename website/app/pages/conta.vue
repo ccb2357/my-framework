@@ -1,5 +1,5 @@
 <script setup>
-definePageMeta({ clientOnly: true });
+definePageMeta({ name: 'conta', path: '/conta', clientOnly: true });
 useSeoMeta({ title: 'Minha conta', robots: 'noindex, nofollow' });
 </script>
 <template><ClientAccount /></template>

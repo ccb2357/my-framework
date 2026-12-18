@@ -144,7 +144,7 @@ Um único worker em `pwa/src/sw.js` atende precache, offline e atualização con
 | --- | --- |
 | `scripts/bootstrap/` | Executor, validação, descoberta Docker, templates e verificações PHP/HTTP |
 | `pwa/src/main.js`, `App.vue`, `routes.js` | Inicialização Vue/Framework7 e navegação |
-| `pwa/src/pages/`, `components/` | Telas e composições reutilizáveis; Hello em `pages/hello.vue` |
+| `pwa/src/pages/`, `components/` | Telas e composições reutilizáveis; Hello em `pages/Hello.vue` |
 | `pwa/src/services/`, `forms/` | HTTP/CSRF, máscaras, conversões e validação |
 | `pwa/src/css/`, `public/` | Tokens/estilos, fonte local, ícones e estáticos |
 | `pwa/src/sw.js`, `dist/` | Fonte do worker e saída gerada do build |
@@ -184,7 +184,7 @@ No `.env.foundation`, mantenha somente o bloco **SMTP (Gmail ou outro)** ou **Br
 ## Convenções de desenvolvimento
 
 - Consultar [AGENTS.md](AGENTS.md), [RULES.md](RULES.md) e o SDD pertinente antes de alterar. Ao menor sinal de dúvida, consultar a documentação oficial e o código da versão fixada.
-- Na PWA, usar controles Framework7 Vue; API Core quando necessária, integrada ao ciclo Vue/F7. Criar composições por uso real, com props/eventos/slots, sem biblioteca antecipada. Componentes em PascalCase; `hello.vue` mantém seu nome.
+- Na PWA, usar controles Framework7 Vue; API Core quando necessária, integrada ao ciclo Vue/F7. Criar composições por uso real, com props/eventos/slots, sem biblioteca antecipada.
 - Toda tela segue [o design system](docs/sdd/02-design-system.md). Na PWA: CSS/grid Framework7, Nunito local, tokens/estilos compartilhados e ícones oficiais/Lucide. Importar CSS pelos exports do pacote (`framework7/css/bundle`), sem copiar para public. Não alterar DOM gerenciado pelo Vue quando bindings resolvem.
 - Novas telas: consultar referências → propor/aprovar layout → implementar → atualizar o SDD. Aprovação de tela não autoriza mudança visual global. Referências reais/versionadas ficam em docs/telas; não inventar aprovação ou depender de links privados de conversa.
 - Navegação nativa, avanço/retorno e redução de movimento preservados. Hello demonstra accordion, autocomplete, botões, calendar em sheet, checkbox, dialog, FAB, 20 Lucide, notification, sheet, Smart Select, toast e cover-v/dive/fade/parallax.

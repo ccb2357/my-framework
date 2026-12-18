@@ -7,7 +7,7 @@ import { readRecoveryLink, createRecovery } from '@shared/forms/recovery.js';
 import { messages } from '@shared/forms/rules.js';
 vi.mock('../../src/pwa/index.js',()=>({pwa:{draftGuard:()=>()=>{}}}));
 vi.mock('../../src/services/api.js',()=>({apiRequest:vi.fn()}));
-import Recovery from '../../src/pages/recovery.vue';
+import Recovery from '../../src/pages/Recovery.vue';
 import { apiRequest } from '../../src/services/api.js';
 test('link token is removed from history and never sent by forgot flow or persisted',async()=>{
  const history={state:{},replaceState:vi.fn()};const token='a'.repeat(64);

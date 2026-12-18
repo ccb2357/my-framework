@@ -105,6 +105,8 @@ A recuperação HTTP permite somente os mailers `smtp` e `brevo`, com `foundatio
 
 ## Integração HTTP e configuração SSR
 
+O website usa `app/App.vue` como entrada, reconhecida nativamente pelo Nuxt 4.6.4; `app/layouts/Default.vue` é registrado como layout `default`. Cada página em `app/pages/` declara `name` e `path` em `definePageMeta`, preservando os nomes de rota e os caminhos públicos independentemente do nome do arquivo. Por exemplo, `Index.vue` atende `/` e `EsqueciSenha.vue` atende `/esqueci-senha`. Futuras páginas dinâmicas também podem declarar parâmetros no `path`, sem depender de colchetes no nome do arquivo. Imports explícitos do roteador Framework7 mantêm as URLs da PWA. Convenção de nomes: [RULES.md](../../RULES.md#nomes-dos-arquivos-vue).
+
 Nginx serve os `dist` de PWA/admin e encaminha `/` do website ao serviço `<slug>-website-node:3000`. Rotas técnicas seguem para o mesmo PHP-FPM. Resolver Docker dinâmico permite carregar o Nginx antes de o SSR estar ativo. Admin e website não oferecem manifest/service worker.
 
 O bootstrap gera configuração pública por whitelist: identidade, localidade, URLs e buildId. `website/.foundation.server.json` contém somente alvo/Host do backend, URL do website, porta dev e nome do cookie, incorporados no runtimeConfig privado. Central, credenciais, APP_KEY e diretórios do backend não são disponibilizados ao Nuxt/navegador; os arquivos derivados não entram no Git/pacote.

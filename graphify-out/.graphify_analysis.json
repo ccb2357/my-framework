@@ -107,73 +107,6 @@
       "scripts_bootstrap_verify_static"
     ],
     "1": [
-      "app_http_middleware_admincsrf",
-      "app_http_middleware_clientcsrf",
-      "app_http_requests_recoverycredentials",
-      "app_models_administrator",
-      "app_models_user",
-      "app_notifications_accountpasswordreset",
-      "app_support_clientvalidation",
-      "backend_app_http_controllers_passwordrecoverycontroller",
-      "backend_app_http_controllers_passwordrecoverycontroller_closure_1",
-      "backend_app_http_controllers_passwordrecoverycontroller_closure_2",
-      "backend_app_http_controllers_passwordrecoverycontroller_passwordrecoverycontroller",
-      "backend_app_http_controllers_passwordrecoverycontroller_passwordrecoverycontroller_area",
-      "backend_app_http_controllers_passwordrecoverycontroller_passwordrecoverycontroller_forgot",
-      "backend_app_http_controllers_passwordrecoverycontroller_passwordrecoverycontroller_reset",
-      "backend_app_services_healthcheck",
-      "backend_app_services_websitecontent",
-      "backend_tests_feature_optionalinterfacestest",
-      "backend_tests_feature_optionalinterfacestest_optionalinterfacestest",
-      "backend_tests_feature_optionalinterfacestest_optionalinterfacestest_test_disabled_interfaces_cannot_reuse_backend_authentication_or_public_content",
-      "backend_tests_feature_passwordrecoveryguardstest",
-      "backend_tests_feature_passwordrecoveryguardstest_closure_1",
-      "backend_tests_feature_passwordrecoveryguardstest_closure_2",
-      "backend_tests_feature_passwordrecoveryguardstest_runningunittests",
-      "backend_tests_feature_passwordrecoverymailtest",
-      "backend_tests_feature_passwordrecoverymailtest_closure_1",
-      "backend_tests_feature_passwordrecoverymailtest_closure_2",
-      "backend_tests_feature_passwordrecoverymailtest_closure_3",
-      "backend_tests_feature_passwordrecoverymailtest_closure_4",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_broker",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_deliveryfailures",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_endpoint",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_interfaces",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_origin",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_setup",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_test_brevo_failure_keeps_generic_response_and_private_diagnostic",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_test_disabled_or_unapproved_mailer_never_looks_up_accounts_or_falls_back",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_test_recovery_reaches_brevo_with_the_right_account_and_origin",
-      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_test_unknown_accounts_and_broker_throttle_do_not_send_or_reveal_the_reason",
-      "backend_tests_feature_passwordrecoverymysqltest",
-      "backend_tests_feature_passwordrecoverymysqltest_closure_1",
-      "backend_tests_feature_passwordrecoverymysqltest_closure_2",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_accounts",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_endpoint",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_jar",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_mailproviders",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_payload",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_setup",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_test_brokers_store_hashes_and_cannot_reset_other_account_type_even_with_same_email",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_test_password_version_changes_only_target_area_and_old_credentials_no_longer_login",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_test_resend_is_throttled_then_replaces_old_link_and_unknown_accounts_are_generic",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_test_tokens_expire_and_success_consumes_token_without_authenticating",
-      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_token",
-      "carbon_carbonimmutable",
-      "illuminate_auth_events_passwordreset",
-      "illuminate_auth_passwords_passwordbroker",
-      "illuminate_auth_passwords_tokenrepositoryinterface",
-      "illuminate_contracts_auth_userprovider",
-      "illuminate_support_facades_db",
-      "illuminate_support_facades_log",
-      "illuminate_support_facades_notification",
-      "illuminate_support_facades_password",
-      "phpunit_framework_attributes_dataprovider",
-      "tests_testcase"
-    ],
-    "2": [
       "backend_app_console_commands_appsync",
       "backend_app_console_commands_appsync_appsync",
       "backend_app_console_commands_appsync_appsync_handle",
@@ -210,26 +143,17 @@
       "backend_app_support_clientvalidation_clientvalidation",
       "backend_app_support_clientvalidation_clientvalidation_messages",
       "backend_app_support_clientvalidation_clientvalidation_policy",
-      "backend_tests_feature_appsynctest",
-      "backend_tests_feature_appsynctest_appsynctest",
-      "backend_tests_feature_appsynctest_appsynctest_register",
-      "backend_tests_feature_appsynctest_appsynctest_test_cache_failure_prevents_migrations_and_propagates_exit",
-      "backend_tests_feature_appsynctest_appsynctest_test_force_is_passed_only_to_migrations",
-      "backend_tests_feature_appsynctest_appsynctest_test_migration_failure_is_propagated",
-      "backend_tests_feature_appsynctest_appsynctest_test_production_without_force_does_not_change_caches_or_database",
       "backend_tests_unit_foundationisolationtest",
       "backend_tests_unit_foundationisolationtest_foundationisolationtest",
       "backend_tests_unit_foundationisolationtest_foundationisolationtest_test_cross_database_port_and_key_collisions_are_detected",
       "illuminate_console_command",
-      "illuminate_contracts_console_kernel",
       "illuminate_database_uniqueconstraintviolationexception",
       "illuminate_foundation_http_formrequest",
       "illuminate_support_facades_validator",
       "illuminate_validation_validationexception",
-      "phpunit_framework_testcase",
-      "scripts_bootstrap_php_verify_runtime"
+      "phpunit_framework_testcase"
     ],
-    "3": [
+    "2": [
       "pwa_scripts_check_pwa",
       "pwa_scripts_check_pwa_checkpwa",
       "pwa_scripts_check_pwa_root",
@@ -276,7 +200,7 @@
       "website_app_components_clientauthform_submit",
       "website_app_components_clientauthform_values"
     ],
-    "4": [
+    "3": [
       "admin_src_forms_demo",
       "admin_src_forms_demo_initdemoform",
       "admin_src_forms_login",
@@ -322,7 +246,7 @@
       "website_tests_unit_forms_test",
       "website_tests_unit_forms_test_fixture"
     ],
-    "5": [
+    "4": [
       "backend_composer",
       "backend_composer_autoload",
       "backend_composer_autoload_dev",
@@ -368,7 +292,7 @@
       "backend_composer_scripts_test",
       "backend_composer_type"
     ],
-    "6": [
+    "5": [
       "backend_database_migrations_0001_01_01_000000_create_users_table",
       "backend_database_migrations_0001_01_01_000000_create_users_table_closure_1",
       "backend_database_migrations_0001_01_01_000000_create_users_table_closure_2",
@@ -412,7 +336,7 @@
       "illuminate_database_schema_blueprint",
       "illuminate_support_facades_schema"
     ],
-    "7": [
+    "6": [
       "app_providers_appserviceprovider",
       "backend_app_mail_brevotransport",
       "backend_app_mail_brevotransport_brevotransport",
@@ -453,7 +377,7 @@
       "symfony_component_mime_rawmessage",
       "symfony_contracts_httpclient_httpclientinterface"
     ],
-    "8": [
+    "7": [
       "pwa_src_pages_hello",
       "pwa_src_pages_hello_calendarparams",
       "pwa_src_pages_hello_checked",
@@ -490,39 +414,43 @@
       "pwa_src_pages_hello_snapshot",
       "pwa_src_pages_hello_track"
     ],
-    "9": [
-      "pwa_package_devdependencies",
-      "pwa_package_devdependencies_eslint",
-      "pwa_package_devdependencies_eslint_js",
-      "pwa_package_devdependencies_eslint_plugin_vue",
-      "pwa_package_devdependencies_globals",
-      "pwa_package_devdependencies_jsdom",
-      "pwa_package_devdependencies_playwright_test",
-      "pwa_package_devdependencies_stylelint",
-      "pwa_package_devdependencies_stylelint_config_standard",
-      "pwa_package_devdependencies_vite",
-      "pwa_package_devdependencies_vite_plugin_pwa",
-      "pwa_package_devdependencies_vitejs_plugin_vue",
-      "pwa_package_devdependencies_vitest",
-      "pwa_package_devdependencies_workbox_core",
-      "pwa_package_devdependencies_workbox_precaching",
-      "pwa_package_devdependencies_workbox_routing",
-      "pwa_package_devdependencies_workbox_strategies",
-      "pwa_package_devdependencies_workbox_window",
-      "pwa_package_scripts",
-      "pwa_package_scripts_build",
-      "pwa_package_scripts_check",
-      "pwa_package_scripts_check_pwa",
-      "pwa_package_scripts_dev",
-      "pwa_package_scripts_lint",
-      "pwa_package_scripts_lint_shared",
-      "pwa_package_scripts_preview",
-      "pwa_package_scripts_test",
-      "pwa_package_scripts_test_e2e",
-      "pwa_package_scripts_test_visual",
-      "pwa_package_scripts_test_visual_prepare"
+    "8": [
+      "admin_package",
+      "admin_package_engines",
+      "admin_package_engines_node",
+      "admin_package_json_ref_class_variance_authority",
+      "admin_package_json_ref_cn",
+      "admin_package_json_ref_imask",
+      "admin_package_json_ref_jsdom",
+      "admin_package_json_ref_reka_ui",
+      "admin_package_json_ref_tailwindcss",
+      "admin_package_json_ref_tailwindcss_vite",
+      "admin_package_json_ref_tw_animate_css",
+      "admin_package_json_ref_vite",
+      "admin_package_json_ref_vitest",
+      "admin_package_json_ref_vue",
+      "admin_package_json_ref_vueuse_core",
+      "admin_package_name",
+      "admin_package_private",
+      "admin_package_type",
+      "admin_package_version",
+      "pwa_package_json_ref_just_validate",
+      "pwa_package_json_ref_lucide",
+      "pwa_package_json_ref_vitejs_plugin_vue",
+      "website_package",
+      "website_package_engines",
+      "website_package_engines_node",
+      "website_package_json_ref_cn",
+      "website_package_json_ref_imask",
+      "website_package_json_ref_jsdom",
+      "website_package_json_ref_vitest",
+      "website_package_json_ref_vue",
+      "website_package_name",
+      "website_package_private",
+      "website_package_type",
+      "website_package_version"
     ],
-    "10": [
+    "9": [
       "ref_h3",
       "ref_node_assert",
       "ref_node_http",
@@ -553,7 +481,7 @@
       "website_tests_session_test",
       "website_tests_session_test_config"
     ],
-    "11": [
+    "10": [
       "backend_app_console_commands_websitecontentcommand_websitecontentcommand_handle",
       "backend_app_http_controllers_controller",
       "backend_app_http_controllers_controller_controller",
@@ -582,7 +510,7 @@
       "illuminate_http_response",
       "illuminate_session_middleware_startsession"
     ],
-    "12": [
+    "11": [
       "ref",
       "website_app_components_clientaccount",
       "website_app_components_clientaccount_busy",
@@ -610,34 +538,7 @@
       "website_tests_unit_content_test_item",
       "website_tests_unit_content_test_mountcontent"
     ],
-    "13": [
-      "backend_app_console_commands_foundationverify",
-      "backend_app_console_commands_foundationverify_closure_1",
-      "backend_app_support_testingdatabaseguard",
-      "backend_app_support_testingdatabaseguard_testingdatabaseguard",
-      "backend_app_support_testingdatabaseguard_testingdatabaseguard_check",
-      "backend_tests_feature_foundationverifyguardtest",
-      "backend_tests_feature_foundationverifyguardtest_foundationverifyguardtest",
-      "backend_tests_feature_foundationverifyguardtest_foundationverifyguardtest_test_testing_and_production_cannot_capture_main_database_baselines",
-      "backend_tests_feature_mysqlintegrationtest",
-      "backend_tests_feature_mysqlintegrationtest_mysqlintegrationtest",
-      "backend_tests_feature_mysqlintegrationtest_mysqlintegrationtest_test_failure_in_only_this_process_connection_is_controlled",
-      "backend_tests_feature_mysqlintegrationtest_mysqlintegrationtest_test_real_mysql_status_and_repeated_sync_on_exclusive_testing_database",
-      "backend_tests_feature_retiredmodulemigrationtest_retiredmodulemigrationtest",
-      "backend_tests_feature_retiredmodulemigrationtest_retiredmodulemigrationtest_test_clean_install_and_legacy_cleanup_preserve_real_accounts_and_other_queues",
-      "backend_tests_testcase",
-      "backend_tests_testcase_testcase",
-      "backend_tests_testcase_testcase_createapplication",
-      "backend_tests_unit_testingdatabaseguardtest",
-      "backend_tests_unit_testingdatabaseguardtest_testingdatabaseguardtest",
-      "backend_tests_unit_testingdatabaseguardtest_testingdatabaseguardtest_test_non_testing_environment_is_blocked",
-      "backend_tests_unit_testingdatabaseguardtest_testingdatabaseguardtest_test_principal_database_is_blocked",
-      "dotenv_dotenv",
-      "illuminate_contracts_foundation_application",
-      "illuminate_foundation_testing_testcase",
-      "runtimeexception"
-    ],
-    "14": [
+    "12": [
       "admin_src_components_demoform",
       "admin_src_components_demoform_feedback",
       "admin_src_components_demoform_form",
@@ -662,7 +563,7 @@
       "admin_src_services_status_fetchstatus",
       "admin_tests_dashboard_test"
     ],
-    "15": [
+    "13": [
       "backend_tests_feature_adminauthguardstest",
       "backend_tests_feature_adminauthguardstest_closure_1",
       "backend_tests_feature_adminauthguardstest_closure_2",
@@ -686,7 +587,7 @@
       "illuminate_auth_eloquentuserprovider",
       "illuminate_contracts_auth_authenticatable"
     ],
-    "16": [
+    "14": [
       "pwa_src_components_backendstatus",
       "pwa_src_components_backendstatus_message",
       "pwa_src_components_backendstatus_offline",
@@ -710,7 +611,7 @@
       "pwa_tests_unit_api_test_json",
       "pwa_tests_unit_recovery_test"
     ],
-    "17": [
+    "15": [
       "shared_forms_auth_policy",
       "shared_forms_contact_form",
       "shared_forms_contact_form_bindcontactform",
@@ -732,16 +633,16 @@
       "shared_forms_rules_passwordrules",
       "shared_forms_rules_requiredrules"
     ],
-    "18": [
+    "16": [
       "pwa_package",
       "pwa_package_engines",
       "pwa_package_engines_node",
       "pwa_package_json_ref_eslint",
+      "pwa_package_json_ref_eslint_js",
       "pwa_package_json_ref_eslint_plugin_vue",
       "pwa_package_json_ref_globals",
       "pwa_package_json_ref_imask",
       "pwa_package_json_ref_jsdom",
-      "pwa_package_json_ref_lucide",
       "pwa_package_json_ref_vite",
       "pwa_package_json_ref_vitest",
       "pwa_package_json_ref_vue",
@@ -753,27 +654,7 @@
       "ref_stylelint_config_standard",
       "ref_workbox_window"
     ],
-    "19": [
-      "admin_package_json_ref_class_variance_authority",
-      "admin_package_json_ref_reka_ui",
-      "admin_package_json_ref_tailwindcss",
-      "admin_package_json_ref_tailwindcss_vite",
-      "admin_package_json_ref_vueuse_core",
-      "pwa_package_json_ref_just_validate",
-      "website_package",
-      "website_package_engines",
-      "website_package_engines_node",
-      "website_package_json_ref_cn",
-      "website_package_json_ref_imask",
-      "website_package_json_ref_jsdom",
-      "website_package_json_ref_vitest",
-      "website_package_json_ref_vue",
-      "website_package_name",
-      "website_package_private",
-      "website_package_type",
-      "website_package_version"
-    ],
-    "20": [
+    "17": [
       "admin_src_components_ui_card_card",
       "admin_src_components_ui_card_card_props",
       "admin_src_components_ui_card_cardaction",
@@ -793,66 +674,27 @@
       "ref_cn",
       "website_app_lib_utils"
     ],
-    "21": [
-      "backend_app_models_administrator",
-      "backend_app_models_administrator_administrator",
-      "backend_app_models_administrator_administrator_casts",
-      "backend_app_models_user",
-      "backend_app_models_user_user",
-      "backend_app_models_user_user_casts",
-      "backend_config_auth",
-      "backend_tests_feature_accessisolationtest",
-      "backend_tests_feature_accessisolationtest_accessisolationtest",
-      "backend_tests_feature_accessisolationtest_accessisolationtest_setup",
-      "backend_tests_feature_accessisolationtest_accessisolationtest_test_administrator_model_cannot_become_a_client_identity",
-      "backend_tests_feature_accessisolationtest_accessisolationtest_test_all_client_session_entry_points_reject_foreign_hosts_and_origins",
-      "backend_tests_feature_accessisolationtest_accessisolationtest_test_configured_dev_and_preview_origins_keep_csrf_and_guest_contracts",
-      "backend_tests_feature_accessisolationtest_accessisolationtest_test_production_rejects_plain_http_origin_for_every_client_entry_point",
-      "backend_tests_feature_adminauthguardstest_adminauthguardstest_setup",
-      "illuminate_database_eloquent_factories_hasfactory",
-      "illuminate_foundation_auth_user",
-      "illuminate_notifications_notifiable"
+    "18": [
+      "pwa_package_devdependencies",
+      "pwa_package_devdependencies_eslint",
+      "pwa_package_devdependencies_eslint_js",
+      "pwa_package_devdependencies_eslint_plugin_vue",
+      "pwa_package_devdependencies_globals",
+      "pwa_package_devdependencies_jsdom",
+      "pwa_package_devdependencies_playwright_test",
+      "pwa_package_devdependencies_stylelint",
+      "pwa_package_devdependencies_stylelint_config_standard",
+      "pwa_package_devdependencies_vite",
+      "pwa_package_devdependencies_vite_plugin_pwa",
+      "pwa_package_devdependencies_vitejs_plugin_vue",
+      "pwa_package_devdependencies_vitest",
+      "pwa_package_devdependencies_workbox_core",
+      "pwa_package_devdependencies_workbox_precaching",
+      "pwa_package_devdependencies_workbox_routing",
+      "pwa_package_devdependencies_workbox_strategies",
+      "pwa_package_devdependencies_workbox_window"
     ],
-    "22": [
-      "backend_tests_feature_adminauthmysqltest",
-      "backend_tests_feature_adminauthmysqltest_closure_1",
-      "backend_tests_feature_clientauthmysqltest",
-      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest",
-      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_signup",
-      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_test_active_session_cannot_be_silently_replaced_by_signup_or_login",
-      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_test_duplicate_email_is_rejected_without_creating_or_changing_a_session",
-      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_test_login_rotates_session_and_wrong_credentials_are_rejected",
-      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_test_logout_ends_access_and_rotates_csrf",
-      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_test_signup_hashes_password_ignores_privileged_fields_and_authenticates_without_verification",
-      "backend_tests_feature_websitecontentmysqltest",
-      "backend_tests_feature_websitecontentmysqltest_websitecontentmysqltest",
-      "backend_tests_feature_websitecontentmysqltest_websitecontentmysqltest_setup",
-      "backend_tests_feature_websitecontentmysqltest_websitecontentmysqltest_test_clear_removes_only_demo_record_and_preserves_accounts_and_other_rows",
-      "backend_tests_feature_websitecontentmysqltest_websitecontentmysqltest_test_command_publishes_then_updates_the_same_public_record_without_rebuilding",
-      "illuminate_foundation_testing_refreshdatabase",
-      "illuminate_support_facades_hash",
-      "phpunit_framework_attributes_group"
-    ],
-    "23": [
-      "backend_app_models_administrator_administrator_sendpasswordresetnotification",
-      "backend_app_models_user_user_sendpasswordresetnotification",
-      "backend_app_notifications_accountpasswordreset",
-      "backend_app_notifications_accountpasswordreset_accountpasswordreset",
-      "backend_app_notifications_accountpasswordreset_accountpasswordreset_construct",
-      "backend_app_notifications_accountpasswordreset_accountpasswordreset_tomail",
-      "backend_app_notifications_accountpasswordreset_accountpasswordreset_url",
-      "backend_app_notifications_accountpasswordreset_accountpasswordreset_via",
-      "backend_tests_feature_passwordrecoveryguardstest_passwordrecoveryguardstest_test_links_use_configured_origins_and_fragments_not_request_host_or_query_tokens",
-      "backend_tests_feature_websitesessiontest_websitesessiontest",
-      "backend_tests_feature_websitesessiontest_websitesessiontest_jar",
-      "backend_tests_feature_websitesessiontest_websitesessiontest_setup",
-      "backend_tests_feature_websitesessiontest_websitesessiontest_test_both_login_and_logout_directions_share_one_client_session",
-      "backend_tests_feature_websitesessiontest_websitesessiontest_test_csrf_domain_localhost_and_foreign_origins_are_enforced",
-      "backend_tests_feature_websitesessiontest_websitesessiontest_test_website_recovery_link_uses_configured_origin_and_password_changes_end_both_views",
-      "illuminate_notifications_messages_mailmessage",
-      "illuminate_notifications_notification"
-    ],
-    "24": [
+    "19": [
       "pwa_playwright_config",
       "pwa_playwright_config_contract",
       "pwa_playwright_config_root",
@@ -871,26 +713,7 @@
       "pwa_tests_e2e_standalone_spec_config",
       "ref_playwright_test"
     ],
-    "25": [
-      "pwa_src_components_clientaccess",
-      "pwa_src_pages_account",
-      "pwa_src_pages_account_busy",
-      "pwa_src_pages_account_enter",
-      "pwa_src_pages_account_leave",
-      "pwa_src_pages_account_message",
-      "pwa_src_pages_account_offline",
-      "pwa_src_pages_account_verify",
-      "pwa_src_services_session",
-      "pwa_src_services_session_clientauth",
-      "pwa_src_services_session_clientstate",
-      "pwa_tests_unit_access_page_test",
-      "pwa_tests_unit_access_page_test_addeventlistener",
-      "pwa_tests_unit_access_page_test_removeeventlistener",
-      "pwa_tests_unit_auth_markup_test",
-      "ref_framework7",
-      "ref_vue"
-    ],
-    "26": [
+    "20": [
       "admin_components",
       "admin_components_aliases",
       "admin_components_aliases_components",
@@ -908,25 +731,7 @@
       "admin_components_tailwind_cssvariables",
       "admin_components_typescript"
     ],
-    "27": [
-      "admin_package",
-      "admin_package_engines",
-      "admin_package_engines_node",
-      "admin_package_json_ref_cn",
-      "admin_package_json_ref_imask",
-      "admin_package_json_ref_jsdom",
-      "admin_package_json_ref_tw_animate_css",
-      "admin_package_json_ref_vite",
-      "admin_package_json_ref_vitest",
-      "admin_package_json_ref_vue",
-      "admin_package_name",
-      "admin_package_private",
-      "admin_package_type",
-      "admin_package_version",
-      "pwa_package_json_ref_eslint_js",
-      "pwa_package_json_ref_vitejs_plugin_vue"
-    ],
-    "28": [
+    "21": [
       "backend_bootstrap_app",
       "backend_bootstrap_app_closure_1",
       "backend_bootstrap_app_closure_2",
@@ -944,7 +749,7 @@
       "symfony_component_httpkernel_exception_httpexceptioninterface",
       "throwable"
     ],
-    "29": [
+    "22": [
       "pwa_scripts_build_config",
       "pwa_scripts_build_config_buildidentity",
       "pwa_scripts_build_config_buildidentity_visit",
@@ -962,25 +767,7 @@
       "pwa_vite_config_shared",
       "ref_vite_plugin_pwa"
     ],
-    "30": [
-      "pwa_src_pages_access",
-      "pwa_src_pages_access_busy",
-      "pwa_src_pages_access_clearfeedback",
-      "pwa_src_pages_access_enter",
-      "pwa_src_pages_access_errors",
-      "pwa_src_pages_access_form",
-      "pwa_src_pages_access_leave",
-      "pwa_src_pages_access_message",
-      "pwa_src_pages_access_prefix",
-      "pwa_src_pages_access_props",
-      "pwa_src_pages_access_registration",
-      "pwa_src_pages_access_servererrors",
-      "pwa_src_pages_access_submit",
-      "pwa_src_pages_access_values",
-      "pwa_src_pages_account_logout",
-      "pwa_src_services_client_auth_authmessage"
-    ],
-    "31": [
+    "23": [
       "website_components",
       "website_components_aliases",
       "website_components_aliases_components",
@@ -998,7 +785,7 @@
       "website_components_tailwind_cssvariables",
       "website_components_typescript"
     ],
-    "32": [
+    "24": [
       "admin_src_components_ui_badge_badge",
       "admin_src_components_ui_badge_badge_delegatedprops",
       "admin_src_components_ui_badge_badge_props",
@@ -1015,7 +802,24 @@
       "website_app_components_ui_input_input_modelvalue",
       "website_app_components_ui_input_input_props"
     ],
-    "33": [
+    "25": [
+      "backend_tests_feature_accessisolationtest",
+      "backend_tests_feature_accessisolationtest_accessisolationtest",
+      "backend_tests_feature_accessisolationtest_accessisolationtest_setup",
+      "backend_tests_feature_accessisolationtest_accessisolationtest_test_administrator_model_cannot_become_a_client_identity",
+      "backend_tests_feature_accessisolationtest_accessisolationtest_test_all_client_session_entry_points_reject_foreign_hosts_and_origins",
+      "backend_tests_feature_accessisolationtest_accessisolationtest_test_configured_dev_and_preview_origins_keep_csrf_and_guest_contracts",
+      "backend_tests_feature_accessisolationtest_accessisolationtest_test_production_rejects_plain_http_origin_for_every_client_entry_point",
+      "backend_tests_feature_foundationverifyguardtest",
+      "backend_tests_feature_foundationverifyguardtest_foundationverifyguardtest",
+      "backend_tests_feature_foundationverifyguardtest_foundationverifyguardtest_test_testing_and_production_cannot_capture_main_database_baselines",
+      "backend_tests_feature_retiredmodulemigrationtest_retiredmodulemigrationtest",
+      "backend_tests_feature_retiredmodulemigrationtest_retiredmodulemigrationtest_test_clean_install_and_legacy_cleanup_preserve_real_accounts_and_other_queues",
+      "backend_tests_testcase",
+      "backend_tests_testcase_testcase",
+      "illuminate_foundation_testing_testcase"
+    ],
+    "26": [
       "pwa_src_app",
       "pwa_src_app_params",
       "pwa_src_config",
@@ -1032,7 +836,7 @@
       "pwa_tests_unit_client_auth_test_fixture",
       "pwa_tests_unit_client_auth_test_user"
     ],
-    "34": [
+    "27": [
       "admin_scripts_build_config",
       "admin_scripts_build_config_buildconfig",
       "admin_scripts_build_config_buildidentity",
@@ -1048,7 +852,7 @@
       "admin_tests_contracts_test_fixture",
       "ref_node_crypto"
     ],
-    "35": [
+    "28": [
       "admin_src_components_ui_button_button",
       "admin_src_components_ui_button_button_props",
       "admin_src_components_ui_button_index",
@@ -1064,7 +868,7 @@
       "website_app_components_ui_label_label_delegatedprops",
       "website_app_components_ui_label_label_props"
     ],
-    "36": [
+    "29": [
       "admin_src_pages_recovery_controller",
       "admin_src_services_auth",
       "admin_src_services_auth_adminapierror",
@@ -1080,7 +884,23 @@
       "admin_tests_auth_test",
       "admin_tests_recovery_test"
     ],
-    "37": [
+    "30": [
+      "app_http_middleware_admincsrf",
+      "app_http_middleware_clientcsrf",
+      "app_models_administrator",
+      "app_models_user",
+      "app_notifications_accountpasswordreset",
+      "backend_tests_feature_passwordrecoveryguardstest",
+      "backend_tests_feature_passwordrecoveryguardstest_closure_1",
+      "backend_tests_feature_passwordrecoveryguardstest_closure_2",
+      "backend_tests_feature_passwordrecoveryguardstest_runningunittests",
+      "backend_tests_feature_passwordrecoverymysqltest",
+      "backend_tests_feature_passwordrecoverymysqltest_closure_1",
+      "backend_tests_feature_passwordrecoverymysqltest_closure_2",
+      "illuminate_support_facades_notification",
+      "phpunit_framework_attributes_dataprovider"
+    ],
+    "31": [
       "pwa_scripts_visual_check",
       "pwa_scripts_visual_check_result",
       "pwa_scripts_visual_check_root",
@@ -1096,7 +916,7 @@
       "website_scripts_config_readconfiguration",
       "website_tests_server_test"
     ],
-    "38": [
+    "32": [
       "pwa_src_components_pwastatus",
       "pwa_src_components_pwaupdatenotice",
       "pwa_src_css_app",
@@ -1112,7 +932,38 @@
       "ref_framework7_vue",
       "ref_virtual_pwa_register"
     ],
-    "39": [
+    "33": [
+      "pwa_src_pages_access",
+      "pwa_src_pages_access_busy",
+      "pwa_src_pages_access_clearfeedback",
+      "pwa_src_pages_access_enter",
+      "pwa_src_pages_access_errors",
+      "pwa_src_pages_access_form",
+      "pwa_src_pages_access_leave",
+      "pwa_src_pages_access_message",
+      "pwa_src_pages_access_prefix",
+      "pwa_src_pages_access_props",
+      "pwa_src_pages_access_registration",
+      "pwa_src_pages_access_servererrors",
+      "pwa_src_pages_access_submit",
+      "pwa_src_pages_access_values"
+    ],
+    "34": [
+      "backend_app_console_commands_foundationverify",
+      "backend_app_console_commands_foundationverify_closure_1",
+      "backend_app_support_testingdatabaseguard",
+      "backend_app_support_testingdatabaseguard_testingdatabaseguard",
+      "backend_app_support_testingdatabaseguard_testingdatabaseguard_check",
+      "backend_tests_testcase_testcase_createapplication",
+      "backend_tests_unit_testingdatabaseguardtest",
+      "backend_tests_unit_testingdatabaseguardtest_testingdatabaseguardtest",
+      "backend_tests_unit_testingdatabaseguardtest_testingdatabaseguardtest_test_non_testing_environment_is_blocked",
+      "backend_tests_unit_testingdatabaseguardtest_testingdatabaseguardtest_test_principal_database_is_blocked",
+      "dotenv_dotenv",
+      "illuminate_contracts_foundation_application",
+      "runtimeexception"
+    ],
+    "35": [
       "backend_app_http_middleware_adminsession",
       "backend_app_http_middleware_adminsession_adminsession",
       "backend_app_http_middleware_adminsession_adminsession_handle",
@@ -1127,7 +978,7 @@
       "backend_routes_pwa_closure_2",
       "illuminate_support_facades_auth"
     ],
-    "40": [
+    "36": [
       "backend_app_providers_appserviceprovider",
       "backend_app_providers_appserviceprovider_appserviceprovider",
       "backend_app_providers_appserviceprovider_appserviceprovider_boot",
@@ -1142,7 +993,7 @@
       "illuminate_support_facades_ratelimiter",
       "illuminate_support_serviceprovider"
     ],
-    "41": [
+    "37": [
       "admin_package_devdependencies",
       "admin_package_devdependencies_eslint",
       "admin_package_devdependencies_eslint_js",
@@ -1156,7 +1007,7 @@
       "admin_package_devdependencies_vitejs_plugin_vue",
       "admin_package_devdependencies_vitest"
     ],
-    "42": [
+    "38": [
       "admin_src_app",
       "admin_src_app_check",
       "admin_src_app_loggingout",
@@ -1170,7 +1021,7 @@
       "admin_src_services_auth_adminmessage",
       "admin_src_style"
     ],
-    "43": [
+    "39": [
       "backend_app_http_controllers_adminauthcontroller",
       "backend_app_http_controllers_adminauthcontroller_adminauthcontroller",
       "backend_app_http_controllers_adminauthcontroller_adminauthcontroller_csrf",
@@ -1184,7 +1035,7 @@
       "backend_routes_website",
       "illuminate_support_facades_route"
     ],
-    "44": [
+    "40": [
       "backend_app_http_middleware_admincsrf",
       "backend_app_http_middleware_admincsrf_admincsrf",
       "backend_app_http_middleware_admincsrf_admincsrf_newcookie",
@@ -1198,21 +1049,63 @@
       "laravel_sanctum_sanctum",
       "symfony_component_httpfoundation_cookie"
     ],
-    "45": [
-      "backend_config_cache",
-      "backend_config_database",
-      "backend_config_session",
-      "backend_database_factories_userfactory",
-      "backend_database_factories_userfactory_closure_1",
-      "backend_database_factories_userfactory_userfactory",
-      "backend_database_factories_userfactory_userfactory_definition",
-      "backend_database_factories_userfactory_userfactory_unverified",
-      "illuminate_database_eloquent_factories_factory",
-      "illuminate_support_str",
-      "pdo_mysql",
-      "static"
+    "41": [
+      "backend_app_models_administrator",
+      "backend_app_models_administrator_administrator",
+      "backend_app_models_administrator_administrator_casts",
+      "backend_app_models_administrator_administrator_sendpasswordresetnotification",
+      "backend_app_models_user",
+      "backend_app_models_user_user",
+      "backend_app_models_user_user_casts",
+      "backend_config_auth",
+      "backend_tests_feature_adminauthguardstest_adminauthguardstest_setup",
+      "illuminate_database_eloquent_factories_hasfactory",
+      "illuminate_foundation_auth_user",
+      "illuminate_notifications_notifiable"
     ],
-    "46": [
+    "42": [
+      "backend_tests_feature_appsynctest",
+      "backend_tests_feature_statustest",
+      "backend_tests_feature_statustest_closure_1",
+      "backend_tests_feature_statustest_statustest",
+      "backend_tests_feature_statustest_statustest_healthy",
+      "backend_tests_feature_statustest_statustest_test_database_failure_is_503_even_with_stateful_origin_and_database_session",
+      "backend_tests_feature_statustest_statustest_test_json_and_html_report_real_check_result_without_cache",
+      "backend_tests_feature_statustest_statustest_test_unknown_api_route_is_not_frontend_html",
+      "backend_tests_feature_statustest_statustest_test_up_does_not_query_database",
+      "illuminate_contracts_console_kernel",
+      "mockery",
+      "scripts_bootstrap_php_verify_runtime"
+    ],
+    "43": [
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_accounts",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_endpoint",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_jar",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_mailproviders",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_payload",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_setup",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_test_brokers_store_hashes_and_cannot_reset_other_account_type_even_with_same_email",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_test_password_version_changes_only_target_area_and_old_credentials_no_longer_login",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_test_resend_is_throttled_then_replaces_old_link_and_unknown_accounts_are_generic",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_test_tokens_expire_and_success_consumes_token_without_authenticating",
+      "backend_tests_feature_passwordrecoverymysqltest_passwordrecoverymysqltest_token"
+    ],
+    "44": [
+      "pwa_package_scripts",
+      "pwa_package_scripts_build",
+      "pwa_package_scripts_check",
+      "pwa_package_scripts_check_pwa",
+      "pwa_package_scripts_dev",
+      "pwa_package_scripts_lint",
+      "pwa_package_scripts_lint_shared",
+      "pwa_package_scripts_preview",
+      "pwa_package_scripts_test",
+      "pwa_package_scripts_test_e2e",
+      "pwa_package_scripts_test_visual",
+      "pwa_package_scripts_test_visual_prepare"
+    ],
+    "45": [
       "ref_dotenv",
       "ref_tldts",
       "scripts_bootstrap_executor_package",
@@ -1226,7 +1119,7 @@
       "scripts_bootstrap_executor_package_type",
       "scripts_bootstrap_executor_package_version"
     ],
-    "47": [
+    "46": [
       "admin_vite_config",
       "admin_vite_config_blockpwa",
       "admin_vite_config_buildid",
@@ -1239,7 +1132,46 @@
       "admin_vite_config_shared",
       "ref_vite"
     ],
+    "47": [
+      "app_http_requests_recoverycredentials",
+      "app_support_clientvalidation",
+      "backend_app_http_controllers_passwordrecoverycontroller",
+      "backend_app_http_controllers_passwordrecoverycontroller_closure_1",
+      "backend_app_http_controllers_passwordrecoverycontroller_closure_2",
+      "backend_app_http_controllers_passwordrecoverycontroller_passwordrecoverycontroller",
+      "backend_app_http_controllers_passwordrecoverycontroller_passwordrecoverycontroller_area",
+      "backend_app_http_controllers_passwordrecoverycontroller_passwordrecoverycontroller_forgot",
+      "backend_app_http_controllers_passwordrecoverycontroller_passwordrecoverycontroller_reset",
+      "illuminate_auth_events_passwordreset",
+      "illuminate_support_facades_password"
+    ],
     "48": [
+      "backend_tests_feature_adminauthmysqltest",
+      "backend_tests_feature_adminauthmysqltest_closure_1",
+      "backend_tests_feature_clientauthmysqltest",
+      "backend_tests_feature_websitecontentmysqltest",
+      "backend_tests_feature_websitecontentmysqltest_websitecontentmysqltest",
+      "backend_tests_feature_websitecontentmysqltest_websitecontentmysqltest_setup",
+      "backend_tests_feature_websitecontentmysqltest_websitecontentmysqltest_test_clear_removes_only_demo_record_and_preserves_accounts_and_other_rows",
+      "backend_tests_feature_websitecontentmysqltest_websitecontentmysqltest_test_command_publishes_then_updates_the_same_public_record_without_rebuilding",
+      "illuminate_foundation_testing_refreshdatabase",
+      "illuminate_support_facades_hash",
+      "phpunit_framework_attributes_group"
+    ],
+    "49": [
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest",
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_broker",
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_deliveryfailures",
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_endpoint",
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_interfaces",
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_origin",
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_setup",
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_test_brevo_failure_keeps_generic_response_and_private_diagnostic",
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_test_disabled_or_unapproved_mailer_never_looks_up_accounts_or_falls_back",
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_test_recovery_reaches_brevo_with_the_right_account_and_origin",
+      "backend_tests_feature_passwordrecoverymailtest_passwordrecoverymailtest_test_unknown_accounts_and_broker_throttle_do_not_send_or_reveal_the_reason"
+    ],
+    "50": [
       "admin_src_lib_config",
       "admin_src_lib_config_app",
       "admin_src_pages_login",
@@ -1251,7 +1183,7 @@
       "admin_src_pages_login_password",
       "pwa_src_pages_hello_dispose"
     ],
-    "49": [
+    "51": [
       "backend_app_http_middleware_admincontext",
       "backend_app_http_middleware_admincontext_admincontext",
       "backend_app_http_middleware_admincontext_admincontext_handle",
@@ -1263,7 +1195,31 @@
       "backend_app_http_middleware_websitepubliccontext_websitepubliccontext_handle",
       "closure"
     ],
-    "50": [
+    "52": [
+      "backend_app_models_user_user_sendpasswordresetnotification",
+      "backend_app_notifications_accountpasswordreset",
+      "backend_app_notifications_accountpasswordreset_accountpasswordreset",
+      "backend_app_notifications_accountpasswordreset_accountpasswordreset_construct",
+      "backend_app_notifications_accountpasswordreset_accountpasswordreset_tomail",
+      "backend_app_notifications_accountpasswordreset_accountpasswordreset_url",
+      "backend_app_notifications_accountpasswordreset_accountpasswordreset_via",
+      "backend_tests_feature_passwordrecoveryguardstest_passwordrecoveryguardstest_test_links_use_configured_origins_and_fragments_not_request_host_or_query_tokens",
+      "illuminate_notifications_messages_mailmessage",
+      "illuminate_notifications_notification"
+    ],
+    "53": [
+      "backend_app_services_healthcheck",
+      "backend_tests_feature_passwordrecoverymailtest",
+      "backend_tests_feature_passwordrecoverymailtest_closure_1",
+      "backend_tests_feature_passwordrecoverymailtest_closure_2",
+      "backend_tests_feature_passwordrecoverymailtest_closure_3",
+      "backend_tests_feature_passwordrecoverymailtest_closure_4",
+      "illuminate_auth_passwords_passwordbroker",
+      "illuminate_auth_passwords_tokenrepositoryinterface",
+      "illuminate_contracts_auth_userprovider",
+      "illuminate_support_facades_log"
+    ],
+    "54": [
       "backend_tests_feature_clientauthguardstest",
       "backend_tests_feature_clientauthguardstest_clientauthguardstest",
       "backend_tests_feature_clientauthguardstest_clientauthguardstest_test_admin_host_and_foreign_or_malformed_origins_are_rejected_before_auth",
@@ -1275,7 +1231,19 @@
       "backend_tests_feature_clientauthguardstest_clientauthguardstest_test_unexpected_exception_does_not_expose_private_diagnostics",
       "backend_tests_feature_clientauthguardstest_get_api_v1_auth_test_failure"
     ],
-    "51": [
+    "55": [
+      "pwa_src_components_clientaccess",
+      "pwa_src_services_session",
+      "pwa_src_services_session_clientauth",
+      "pwa_src_services_session_clientstate",
+      "pwa_tests_unit_access_page_test",
+      "pwa_tests_unit_access_page_test_addeventlistener",
+      "pwa_tests_unit_access_page_test_removeeventlistener",
+      "pwa_tests_unit_auth_markup_test",
+      "ref_framework7",
+      "ref_vue"
+    ],
+    "56": [
       "pwa_src_services_api_apierror",
       "pwa_src_services_api_apierror_constructor",
       "pwa_src_services_client_auth",
@@ -1287,7 +1255,7 @@
       "pwa_src_services_client_auth_createclientauth_set",
       "pwa_src_services_client_auth_createclientauth_userof"
     ],
-    "52": [
+    "57": [
       "website_package_dependencies",
       "website_package_dependencies_class_variance_authority",
       "website_package_dependencies_cn",
@@ -1299,7 +1267,7 @@
       "website_package_dependencies_vue",
       "website_package_dependencies_vueuse_core"
     ],
-    "53": [
+    "58": [
       "admin_package_dependencies",
       "admin_package_dependencies_class_variance_authority",
       "admin_package_dependencies_cn",
@@ -1310,7 +1278,7 @@
       "admin_package_dependencies_vue",
       "admin_package_dependencies_vueuse_core"
     ],
-    "54": [
+    "59": [
       "admin_package_scripts",
       "admin_package_scripts_build",
       "admin_package_scripts_check",
@@ -1321,7 +1289,7 @@
       "admin_package_scripts_preview",
       "admin_package_scripts_test"
     ],
-    "55": [
+    "60": [
       "admin_vitest_config",
       "pwa_vitest_config",
       "ref_node_url",
@@ -1332,18 +1300,18 @@
       "website_scripts_start",
       "website_vitest_config"
     ],
-    "56": [
-      "backend_tests_feature_statustest",
-      "backend_tests_feature_statustest_closure_1",
-      "backend_tests_feature_statustest_statustest",
-      "backend_tests_feature_statustest_statustest_healthy",
-      "backend_tests_feature_statustest_statustest_test_database_failure_is_503_even_with_stateful_origin_and_database_session",
-      "backend_tests_feature_statustest_statustest_test_json_and_html_report_real_check_result_without_cache",
-      "backend_tests_feature_statustest_statustest_test_unknown_api_route_is_not_frontend_html",
-      "backend_tests_feature_statustest_statustest_test_up_does_not_query_database",
-      "mockery"
+    "61": [
+      "pwa_src_pages_account",
+      "pwa_src_pages_account_busy",
+      "pwa_src_pages_account_enter",
+      "pwa_src_pages_account_leave",
+      "pwa_src_pages_account_logout",
+      "pwa_src_pages_account_message",
+      "pwa_src_pages_account_offline",
+      "pwa_src_pages_account_verify",
+      "pwa_src_services_client_auth_authmessage"
     ],
-    "57": [
+    "62": [
       "ref_nuxt",
       "ref_tailwindcss_vite",
       "website_nuxt_config",
@@ -1354,7 +1322,7 @@
       "website_scripts_server_config",
       "website_scripts_server_config_readserverconfiguration"
     ],
-    "58": [
+    "63": [
       "backend_tests_feature_adminauthguardstest_adminauthguardstest",
       "backend_tests_feature_adminauthguardstest_adminauthguardstest_admin",
       "backend_tests_feature_adminauthguardstest_adminauthguardstest_jar",
@@ -1364,7 +1332,7 @@
       "backend_tests_feature_adminauthguardstest_adminauthguardstest_test_domains_origins_and_missing_session_cannot_cross_the_boundary",
       "backend_tests_feature_adminauthguardstest_adminauthguardstest_test_wrong_password_rate_limits_and_errors_remain_controlled"
     ],
-    "59": [
+    "64": [
       "backend_tests_feature_passwordrecoveryguardstest_passwordrecoveryguardstest",
       "backend_tests_feature_passwordrecoveryguardstest_passwordrecoveryguardstest_mailproviders",
       "backend_tests_feature_passwordrecoveryguardstest_passwordrecoveryguardstest_setup",
@@ -1374,7 +1342,7 @@
       "backend_tests_feature_passwordrecoveryguardstest_passwordrecoveryguardstest_test_mail_failure_is_generic_and_both_flows_require_csrf_without_origin",
       "backend_tests_feature_passwordrecoveryguardstest_passwordrecoveryguardstest_test_recovery_validation_host_csrf_and_quotas_do_not_bypass_account_boundaries"
     ],
-    "60": [
+    "65": [
       "pwa_package_dependencies",
       "pwa_package_dependencies_framework7",
       "pwa_package_dependencies_framework7_icons",
@@ -1384,7 +1352,25 @@
       "pwa_package_dependencies_lucide",
       "pwa_package_dependencies_vue"
     ],
-    "61": [
+    "66": [
+      "backend_app_services_websitecontent",
+      "backend_tests_feature_mysqlintegrationtest",
+      "backend_tests_feature_mysqlintegrationtest_mysqlintegrationtest",
+      "backend_tests_feature_mysqlintegrationtest_mysqlintegrationtest_test_failure_in_only_this_process_connection_is_controlled",
+      "backend_tests_feature_mysqlintegrationtest_mysqlintegrationtest_test_real_mysql_status_and_repeated_sync_on_exclusive_testing_database",
+      "carbon_carbonimmutable",
+      "illuminate_support_facades_db"
+    ],
+    "67": [
+      "backend_database_factories_userfactory",
+      "backend_database_factories_userfactory_closure_1",
+      "backend_database_factories_userfactory_userfactory",
+      "backend_database_factories_userfactory_userfactory_definition",
+      "backend_database_factories_userfactory_userfactory_unverified",
+      "illuminate_database_eloquent_factories_factory",
+      "static"
+    ],
+    "68": [
       "backend_tests_feature_adminauthmysqltest_adminauthmysqltest",
       "backend_tests_feature_adminauthmysqltest_adminauthmysqltest_jar",
       "backend_tests_feature_adminauthmysqltest_adminauthmysqltest_setup",
@@ -1393,7 +1379,16 @@
       "backend_tests_feature_adminauthmysqltest_adminauthmysqltest_test_invalid_password_or_confirmation_leaves_no_administrator",
       "backend_tests_feature_adminauthmysqltest_adminauthmysqltest_test_two_real_sessions_cannot_authenticate_or_log_out_each_other_even_on_localhost_ports"
     ],
-    "62": [
+    "69": [
+      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest",
+      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_signup",
+      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_test_active_session_cannot_be_silently_replaced_by_signup_or_login",
+      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_test_duplicate_email_is_rejected_without_creating_or_changing_a_session",
+      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_test_login_rotates_session_and_wrong_credentials_are_rejected",
+      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_test_logout_ends_access_and_rotates_csrf",
+      "backend_tests_feature_clientauthmysqltest_clientauthmysqltest_test_signup_hashes_password_ignores_privileged_fields_and_authenticates_without_verification"
+    ],
+    "70": [
       "website_package_devdependencies",
       "website_package_devdependencies_jsdom",
       "website_package_devdependencies_tailwindcss",
@@ -1402,7 +1397,7 @@
       "website_package_devdependencies_vitejs_plugin_vue",
       "website_package_devdependencies_vitest"
     ],
-    "63": [
+    "71": [
       "website_package_scripts",
       "website_package_scripts_build",
       "website_package_scripts_check",
@@ -1411,7 +1406,7 @@
       "website_package_scripts_start",
       "website_package_scripts_test"
     ],
-    "64": [
+    "72": [
       "admin_jsconfig",
       "admin_jsconfig_compileroptions",
       "admin_jsconfig_compileroptions_baseurl",
@@ -1419,7 +1414,7 @@
       "admin_jsconfig_compileroptions_paths",
       "admin_jsconfig_include"
     ],
-    "65": [
+    "73": [
       "backend_app_http_middleware_adminstartsession",
       "backend_app_http_middleware_adminstartsession_adminstartsession",
       "backend_app_http_middleware_adminstartsession_adminstartsession_handle",
@@ -1427,7 +1422,15 @@
       "illuminate_contracts_cache_factory",
       "illuminate_session_sessionmanager"
     ],
-    "66": [
+    "74": [
+      "backend_tests_feature_appsynctest_appsynctest",
+      "backend_tests_feature_appsynctest_appsynctest_register",
+      "backend_tests_feature_appsynctest_appsynctest_test_cache_failure_prevents_migrations_and_propagates_exit",
+      "backend_tests_feature_appsynctest_appsynctest_test_force_is_passed_only_to_migrations",
+      "backend_tests_feature_appsynctest_appsynctest_test_migration_failure_is_propagated",
+      "backend_tests_feature_appsynctest_appsynctest_test_production_without_force_does_not_change_caches_or_database"
+    ],
+    "75": [
       "backend_tests_feature_csrftest",
       "backend_tests_feature_csrftest_closure_1",
       "backend_tests_feature_csrftest_csrftest",
@@ -1435,7 +1438,15 @@
       "backend_tests_feature_csrftest_csrftest_test_sanctum_issues_host_only_cookies",
       "backend_tests_feature_csrftest_post_foundation_test_csrf"
     ],
-    "67": [
+    "76": [
+      "backend_tests_feature_websitesessiontest_websitesessiontest",
+      "backend_tests_feature_websitesessiontest_websitesessiontest_jar",
+      "backend_tests_feature_websitesessiontest_websitesessiontest_setup",
+      "backend_tests_feature_websitesessiontest_websitesessiontest_test_both_login_and_logout_directions_share_one_client_session",
+      "backend_tests_feature_websitesessiontest_websitesessiontest_test_csrf_domain_localhost_and_foreign_origins_are_enforced",
+      "backend_tests_feature_websitesessiontest_websitesessiontest_test_website_recovery_link_uses_configured_origin_and_password_changes_end_both_views"
+    ],
+    "77": [
       "pwa_src_components_lucideicon",
       "pwa_src_components_lucideicon_host",
       "pwa_src_components_lucideicon_props",
@@ -1443,7 +1454,7 @@
       "ref_lucide",
       "website_app_components_siteicon"
     ],
-    "68": [
+    "78": [
       "ref_node_process",
       "shared_scripts_lint",
       "shared_scripts_lint_app",
@@ -1451,199 +1462,212 @@
       "shared_scripts_lint_forms",
       "shared_scripts_lint_result"
     ],
-    "69": [
+    "79": [
       "admin_eslint_config",
       "pwa_eslint_config",
       "ref_eslint_js",
       "ref_eslint_plugin_vue",
       "ref_globals"
     ],
-    "70": [
+    "80": [
       "admin_src_components_ui_input_index",
       "admin_src_components_ui_input_input",
       "admin_src_components_ui_input_input_emits",
       "admin_src_components_ui_input_input_modelvalue",
       "admin_src_components_ui_input_input_props"
     ],
-    "71": [
+    "81": [
+      "backend_config_cache",
+      "backend_config_database",
+      "backend_config_session",
+      "illuminate_support_str",
+      "pdo_mysql"
+    ],
+    "82": [
       "backend_config_logging",
       "monolog_handler_nullhandler",
       "monolog_handler_streamhandler",
       "monolog_handler_syslogudphandler",
       "monolog_processor_psrlogmessageprocessor"
     ],
-    "72": [
+    "83": [
       "backend_database_seeders_databaseseeder",
       "backend_database_seeders_databaseseeder_databaseseeder",
       "backend_database_seeders_databaseseeder_databaseseeder_run",
       "illuminate_database_console_seeds_withoutmodelevents",
       "illuminate_database_seeder"
     ],
-    "73": [
+    "84": [
+      "backend_tests_feature_optionalinterfacestest",
+      "backend_tests_feature_optionalinterfacestest_optionalinterfacestest",
+      "backend_tests_feature_optionalinterfacestest_optionalinterfacestest_test_disabled_interfaces_cannot_reuse_backend_authentication_or_public_content",
+      "tests_testcase"
+    ],
+    "85": [
       "application",
       "argvinput",
       "backend_artisan"
     ],
-    "74": [
+    "86": [
       "scripts_bootstrap_php_verify_http",
       "scripts_bootstrap_php_verify_http_closure_1",
       "scripts_bootstrap_php_verify_http_closure_2"
     ],
-    "75": [
+    "87": [
       "scripts_bootstrap_php_verify_admin",
       "scripts_bootstrap_php_verify_admin_closure_1"
     ],
-    "76": [
+    "88": [
       "scripts_bootstrap_php_verify_pwa",
       "scripts_bootstrap_php_verify_pwa_closure_1"
     ],
-    "77": [
+    "89": [
       "scripts_bootstrap_php_verify_website",
       "scripts_bootstrap_php_verify_website_closure_1"
     ],
-    "78": [
+    "90": [
       "backend_config_app"
     ],
-    "79": [
+    "91": [
       "backend_config_filesystems"
     ],
-    "80": [
+    "92": [
       "backend_config_foundation"
     ],
-    "81": [
+    "93": [
       "backend_config_mail"
     ],
-    "82": [
+    "94": [
       "backend_config_queue"
     ],
-    "83": [
+    "95": [
       "backend_config_services"
     ],
-    "84": [
+    "96": [
       "backend_resources_views_status_blade"
     ],
-    "85": [
+    "97": [
       "pwa_stylelint_config"
     ],
-    "86": [
+    "98": [
       "scripts_bootstrap_php_databases"
     ],
-    "87": [
+    "99": [
       "scripts_bootstrap_php_permissions"
     ],
-    "88": [
+    "100": [
       "website_app_app"
     ],
-    "89": [
+    "101": [
       "website_app_layouts_default"
     ],
-    "90": [
+    "102": [
       "website_app_middleware_client_global"
     ],
-    "91": [
+    "103": [
       "website_app_pages_cadastro"
     ],
-    "92": [
+    "104": [
       "website_app_pages_conta"
     ],
-    "93": [
+    "105": [
       "website_app_pages_entrar"
     ],
-    "94": [
-      "website_app_pages_esqueci_senha"
+    "106": [
+      "website_app_pages_esquecisenha"
     ],
-    "95": [
-      "website_app_pages_redefinir_senha"
+    "107": [
+      "website_app_pages_redefinirsenha"
     ]
   },
   "cohesion": {
     "0": 0.07150858849887975,
-    "1": 0.05432692307692308,
-    "2": 0.061495457721872815,
-    "3": 0.06262626262626263,
-    "4": 0.0824524312896406,
-    "5": 0.045454545454545456,
-    "6": 0.08246225319396051,
-    "7": 0.07827260458839407,
-    "8": 0.06890756302521009,
-    "9": 0.06436781609195402,
-    "10": 0.11822660098522167,
-    "11": 0.10541310541310542,
-    "12": 0.08,
-    "13": 0.11666666666666667,
-    "14": 0.1383399209486166,
-    "15": 0.1038961038961039,
-    "16": 0.1341991341991342,
-    "17": 0.20526315789473684,
-    "18": 0.10526315789473684,
-    "19": 0.1111111111111111,
-    "20": 0.1503267973856209,
-    "21": 0.16339869281045752,
-    "22": 0.16339869281045752,
-    "23": 0.16911764705882354,
-    "24": 0.18382352941176472,
-    "25": 0.2426470588235294,
-    "26": 0.125,
-    "27": 0.125,
-    "28": 0.15833333333333333,
-    "29": 0.15,
-    "30": 0.15833333333333333,
-    "31": 0.125,
-    "32": 0.14285714285714285,
-    "33": 0.20952380952380953,
-    "34": 0.21978021978021978,
-    "35": 0.17582417582417584,
-    "36": 0.26373626373626374,
-    "37": 0.17582417582417584,
-    "38": 0.26373626373626374,
-    "39": 0.20512820512820512,
-    "40": 0.23076923076923078,
-    "41": 0.16666666666666666,
-    "42": 0.19696969696969696,
-    "43": 0.19696969696969696,
-    "44": 0.21212121212121213,
-    "45": 0.19696969696969696,
-    "46": 0.16666666666666666,
-    "47": 0.21818181818181817,
-    "48": 0.2222222222222222,
-    "49": 0.26666666666666666,
-    "50": 0.2,
-    "51": 0.35555555555555557,
-    "52": 0.2,
-    "53": 0.2222222222222222,
-    "54": 0.2222222222222222,
-    "55": 0.3888888888888889,
-    "56": 0.25,
-    "57": 0.25,
-    "58": 0.5357142857142857,
-    "59": 0.25,
-    "60": 0.25,
-    "61": 0.3333333333333333,
-    "62": 0.2857142857142857,
-    "63": 0.2857142857142857,
-    "64": 0.3333333333333333,
-    "65": 0.3333333333333333,
-    "66": 0.3333333333333333,
-    "67": 0.3333333333333333,
+    "1": 0.07474747474747474,
+    "2": 0.06262626262626263,
+    "3": 0.0824524312896406,
+    "4": 0.045454545454545456,
+    "5": 0.08246225319396051,
+    "6": 0.07827260458839407,
+    "7": 0.06890756302521009,
+    "8": 0.07308377896613191,
+    "9": 0.11822660098522167,
+    "10": 0.10541310541310542,
+    "11": 0.08,
+    "12": 0.1383399209486166,
+    "13": 0.1038961038961039,
+    "14": 0.1341991341991342,
+    "15": 0.20526315789473684,
+    "16": 0.10526315789473684,
+    "17": 0.1503267973856209,
+    "18": 0.1111111111111111,
+    "19": 0.18382352941176472,
+    "20": 0.125,
+    "21": 0.15833333333333333,
+    "22": 0.15,
+    "23": 0.125,
+    "24": 0.14285714285714285,
+    "25": 0.1619047619047619,
+    "26": 0.20952380952380953,
+    "27": 0.21978021978021978,
+    "28": 0.17582417582417584,
+    "29": 0.26373626373626374,
+    "30": 0.17582417582417584,
+    "31": 0.17582417582417584,
+    "32": 0.26373626373626374,
+    "33": 0.17582417582417584,
+    "34": 0.21794871794871795,
+    "35": 0.20512820512820512,
+    "36": 0.23076923076923078,
+    "37": 0.16666666666666666,
+    "38": 0.19696969696969696,
+    "39": 0.19696969696969696,
+    "40": 0.21212121212121213,
+    "41": 0.2727272727272727,
+    "42": 0.18181818181818182,
+    "43": 0.4393939393939394,
+    "44": 0.16666666666666666,
+    "45": 0.16666666666666666,
+    "46": 0.21818181818181817,
+    "47": 0.2727272727272727,
+    "48": 0.2545454545454545,
+    "49": 0.34545454545454546,
+    "50": 0.2222222222222222,
+    "51": 0.26666666666666666,
+    "52": 0.3111111111111111,
+    "53": 0.2,
+    "54": 0.2,
+    "55": 0.4,
+    "56": 0.35555555555555557,
+    "57": 0.2,
+    "58": 0.2222222222222222,
+    "59": 0.2222222222222222,
+    "60": 0.3888888888888889,
+    "61": 0.3888888888888889,
+    "62": 0.25,
+    "63": 0.5357142857142857,
+    "64": 0.25,
+    "65": 0.25,
+    "66": 0.2857142857142857,
+    "67": 0.38095238095238093,
     "68": 0.3333333333333333,
-    "69": 0.6,
-    "70": 0.4,
-    "71": 0.4,
-    "72": 0.6,
-    "73": 0.6666666666666666,
-    "74": 0.6666666666666666,
-    "75": 1.0,
-    "76": 1.0,
-    "77": 1.0,
-    "78": 1.0,
-    "79": 1.0,
-    "80": 1.0,
-    "81": 1.0,
-    "82": 1.0,
-    "83": 1.0,
-    "84": 1.0,
-    "85": 1.0,
-    "86": 1.0,
+    "69": 0.42857142857142855,
+    "70": 0.2857142857142857,
+    "71": 0.2857142857142857,
+    "72": 0.3333333333333333,
+    "73": 0.3333333333333333,
+    "74": 0.6,
+    "75": 0.3333333333333333,
+    "76": 0.4666666666666667,
+    "77": 0.3333333333333333,
+    "78": 0.3333333333333333,
+    "79": 0.6,
+    "80": 0.4,
+    "81": 0.4,
+    "82": 0.4,
+    "83": 0.6,
+    "84": 0.6666666666666666,
+    "85": 0.6666666666666666,
+    "86": 0.6666666666666666,
     "87": 1.0,
     "88": 1.0,
     "89": 1.0,
@@ -1652,7 +1676,19 @@
     "92": 1.0,
     "93": 1.0,
     "94": 1.0,
-    "95": 1.0
+    "95": 1.0,
+    "96": 1.0,
+    "97": 1.0,
+    "98": 1.0,
+    "99": 1.0,
+    "100": 1.0,
+    "101": 1.0,
+    "102": 1.0,
+    "103": 1.0,
+    "104": 1.0,
+    "105": 1.0,
+    "106": 1.0,
+    "107": 1.0
   },
   "gods": [
     {
@@ -1741,10 +1777,10 @@
       "why": "bridges separate communities"
     },
     {
-      "source": "AccessIsolationTest",
+      "source": "AdminAuthGuardsTest",
       "target": "TestCase",
       "source_files": [
-        "backend/tests/Feature/AccessIsolationTest.php",
+        "backend/tests/Feature/AdminAuthGuardsTest.php",
         "backend/tests/TestCase.php"
       ],
       "confidence": "EXTRACTED",
@@ -1752,10 +1788,10 @@
       "why": "bridges separate communities"
     },
     {
-      "source": "AdminAuthGuardsTest",
+      "source": "AdminAuthMySqlTest",
       "target": "TestCase",
       "source_files": [
-        "backend/tests/Feature/AdminAuthGuardsTest.php",
+        "backend/tests/Feature/AdminAuthMySqlTest.php",
         "backend/tests/TestCase.php"
       ],
       "confidence": "EXTRACTED",
@@ -1766,8 +1802,8 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `framework7-vue` connect `UserFactory.php` to `TestCase`, `Illuminate\\Http\\Request`, `website/package.json`, `website/components.json`, `fixtures.js`?",
-      "why": "High betweenness centrality (0.043) - this node is a cross-community bridge."
+      "question": "Why does `framework7-vue` connect `contracts.test.js` to `FoundationVerify.php`, `ClientAccount.vue`, `content.test.mjs`, `Illuminate\\Http\\Request`, `scripts`, `AdminAuthGuardsTest`?",
+      "why": "High betweenness centrality (0.041) - this node is a cross-community bridge."
     },
     {
       "type": "verify_inferred",
@@ -1786,18 +1822,18 @@
     },
     {
       "type": "bridge_node",
-      "question": "Why does `TestCase` connect `ref_vue` to `ref_shared_forms`, `PasswordRecoveryGuardsTest`, `User`, `AdminAuthGuardsTest.php`, `rules.js`, `routes.js`, `devDependencies`, `admin/components.json`, `bootstrap/app.php`, `FoundationVerify`, `WebsiteContentTest`, `AdminAuthGuardsTest`?",
-      "why": "High betweenness centrality (0.042) - this node is a cross-community bridge."
+      "question": "Why does `TestCase` connect `website/components.json` to `PasswordRecoveryGuardsTest`, `build.mjs`, `scripts`, `compilerOptions`, `hello.vue`, `admin/vite.config.js`, `admin/eslint.config.js`, `src/components/ui/input/Input.vue`, `ref_vue`, `pwa/package.json`, `AppServiceProvider`, `AppSyncTest`, `dependencies`, `dependencies`?",
+      "why": "High betweenness centrality (0.029) - this node is a cross-community bridge."
     },
     {
       "type": "low_cohesion",
       "question": "Should `ClientCredentials` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.05432692307692308 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.07474747474747474 - nodes in this community are weakly interconnected."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `User` connect `devDependencies` to `ClientCredentials`, `ref_shared_forms`, `User`, `scripts`, `WebsiteSessionTest`, `PasswordRecoveryMySqlTest`, `rules.js`, `routes.js`, `admin/components.json`, `bootstrap/app.php`, `WebsiteContentTest`, `nuxt.config.js`?",
-      "why": "High betweenness centrality (0.028) - this node is a cross-community bridge."
+      "question": "Why does `User` connect `executor/package.json` to `AdminAuthMySqlTest`, `ClientCredentials`, `devDependencies`, `devDependencies`, `hello.vue`, `AppServiceProvider`, `ref_vue`, `AppSyncTest`, `ClientAuthGuardsTest`, `verify-pwa.php`, `ApiError`, `dependencies`, `dependencies`?",
+      "why": "High betweenness centrality (0.021) - this node is a cross-community bridge."
     }
   ]
 }
